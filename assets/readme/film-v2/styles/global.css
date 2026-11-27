@@ -1,0 +1,221 @@
+/**
+ * global.css — the frame every scene is built inside.
+ * 全シーン共通の枠。タイポグラフィ、グレイン、ヴィネット。
+ *
+ * Design space is 1920x1080. Nothing here animates: motion lives in JS so the
+ * film stays a pure function of t. （アニメーションは JS 側だけ。CSS は静止）
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--ink);
+  font-family: var(--sans);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#film {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* ── camera（カメラ） ──
+   One transform per scene. Scenes never move the camera themselves; they ask
+   the camera module for a pose. （カメラはシーンごとに一つ） */
+#stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  will-change: transform;
+}
+
+/* Background plate and dust sit behind the scenes. Both are drawn per frame. */
+#bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+#dust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Parallax layers sit inside #stage and move against the camera. */
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+/* ── scenes（シーン） ── */
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.scene.on {
+  visibility: visible;
+}
+
+/* ── type（書体） ── */
+.display {
+  font-size: var(--t-display);
+  font-weight: 800;
+  letter-spacing: -4.4px;
+  line-height: 0.92;
+}
+h1 {
+  font-size: var(--t-h1);
+  font-weight: 800;
+  letter-spacing: -2.6px;
+  line-height: 0.98;
+}
+h2 {
+  font-size: var(--t-h2);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.06;
+}
+h3 {
+  font-size: var(--t-h3);
+  font-weight: 650;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--light);
+  max-width: 62ch;
+}
+body,
+p {
+  font-size: var(--t-body);
+  line-height: 1.55;
+}
+.small {
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: var(--white-64);
+}
+
+/* Eyebrow: the one label style. Mono, tracked out, aqua. Used once per scene. */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 4.2px;
+  text-transform: uppercase;
+  color: var(--aqua);
+}
+
+/* Mono is data only — paths, counts, commands. Never body copy. */
+.mono {
+  font-family: var(--mono);
+  font-size: var(--t-small);
+  letter-spacing: 0.2px;
+  color: var(--light);
+}
+
+/* ── rules（罫線） ──
+   A hairline is the film's structural device. It carries the frame. */
+.hair {
+  position: absolute;
+  background: var(--white-16);
+}
+.hair.v {
+  width: 1px;
+}
+.hair.h {
+  height: 1px;
+}
+
+/* ── grain（粒子ノイズ） ──
+   Drawn on its own canvas each frame from a seeded hash. Sits above the art,
+   below the type, at 4% so it reads as film stock and never as dirt. */
+#grain {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  opacity: 0.042;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* ── vignette（周辺減光） ──
+   Corner falloff only. A centred vignette greys the left-edge type. */
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 91;
+  background: radial-gradient(
+    ellipse 118% 112% at 50% 46%,
+    transparent 58%,
+    rgba(2, 8, 14, 0.55) 88%,
+    rgba(2, 8, 14, 0.92) 100%
+  );
+}
+
+/* ── cursor（カーソル） ──
+   One cursor for the whole film. White fill, aqua glow, fixed 28px art. */
+#cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+#cursor svg {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.85))
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+}
+#ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--aqua);
+  z-index: 79;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── transition masks（トランジション） ──
+   Each scene owns one. They are full-bleed panels that wipe, not fades. */
+.mask {
+  position: absolute;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+  opacity: 0;
+}

@@ -83,7 +83,7 @@ Three questions, answered before any code exists.
 
 1. **What kind of page is this?** One of 24 named UI types. Each has a real reference site, a signature layout, and a failure mode. `05-swiss-grid` is aesop.com. `10-bento-grid` is linear.app.
 2. **Which role owns the decision?** One of 12. Routes and rendering strategy belong to `web-architect`. Palette and type pairing belong to `ui-ux-director`. No role answers outside its remit.
-3. **Did it pass?** 24 anti-slop checks, a WCAG 2.2 AA pass, four widths, reduced motion, and a write-time guard that exits `2` on the mechanical violations.
+3. **Did it pass?** 30 anti-slop checks, a WCAG 2.2 AA pass, four widths, reduced motion, and a write-time guard that exits `2` on the mechanical violations.
 
 A page that cannot answer question one does not get built. That single rule removes most of the convergence.
 
@@ -203,7 +203,7 @@ hooks/
 
 commands/                 7 workflows
   /build-page              type → direction block → build → audit → numbers
-  /audit-page              24 checks + a11y + width ladder + performance
+  /audit-page              30 checks + a11y + width ladder + performance
   /pick-ui-type            one recommendation with a reason and a cost
   /design-tokens           three layers, dark mode, contrast verified
   /review-diff             severity-ranked findings, APPROVE or REQUEST CHANGES
@@ -361,7 +361,7 @@ Two types maximum. One structural, one surface.
 
 ## The anti-slop gate
 
-Twenty-four checks. All must pass. A single FAIL blocks the ship.
+Thirty checks. All must pass. A single FAIL blocks the ship.
 
 **Structure (4) · Color (4) · Type (5) · Space (3) · Shape (3) · Content (4) · Motion (3) · Craft (4)**
 

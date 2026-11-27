@@ -1,0 +1,75 @@
+/**
+ * tokens.css — the film's entire colour and type vocabulary.
+ * 色とタイポグラフィの全トークン。ここ以外に hex を書かない。
+ *
+ * One accent. Every value below maps to a role, not a preference.
+ * （アクセントは一つ。すべての色に役割がある）
+ */
+
+:root {
+  /* ── surface（面） ── */
+  --ink: #06111c;
+  --ink-2: #071523;
+  --deep: #0d2740;
+  --deep-2: #10314f;
+
+  /* ── accent（アクセント） ── */
+  --aqua: #22d3ee;
+  --blue: #5aa7e9;
+  --light: #a9d8f8;
+  --white: #eaf3fb;
+
+  /* ── derived（派生） ──
+     Alpha ramps of the two accents, so no component invents a new hue. */
+  --aqua-08: #22d3ee14;
+  --aqua-16: #22d3ee29;
+  --aqua-28: #22d3ee47;
+  --aqua-45: #22d3ee73;
+  --blue-12: #5aa7e91f;
+  --blue-24: #5aa7e93d;
+  --light-60: #a9d8f899;
+  --white-06: #eaf3fb0f;
+  --white-10: #eaf3fb1a;
+  --white-16: #eaf3fb29;
+  --white-40: #eaf3fb66;
+  --white-64: #eaf3fba3;
+
+  /* ── status（状態） ── */
+  --pass: #34d399;
+  --fail: #fb7185;
+
+  /* ── type（書体） ──
+     Two families. System stack for text, one mono for data. No webfonts:
+     nothing to download, nothing to flash mid-render. */
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+
+  /* ── scale（スケール） ──
+     1.5 ratio from body. Every size in the film comes from this list. */
+  --t-display: 104px;
+  --t-h1: 68px;
+  --t-h2: 46px;
+  --t-h3: 28px;
+  --t-lead: 22px;
+  --t-body: 18px;
+  --t-small: 14px;
+  --t-micro: 11px;
+
+  /* ── space（余白） ──
+     4px base. Nothing lands off-scale. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+
+  /* ── motion（モーション） ──
+     One timing unit. Entrances are 1×, big moves 2×, micro 0.5×. */
+  --u: 0.4s;
+}

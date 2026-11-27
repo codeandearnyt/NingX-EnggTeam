@@ -64,3 +64,6 @@ assets/readme/_reel-part-720.mp4
 assets/readme/_reel-part-4k.mp4
 assets/readme/ningx-spot.mp4
 assets/readme/ningx-spot-720.mp4
+
+# film-v2 render output (masters go to the release, not the tree)
+assets/readme/film-v2/output/

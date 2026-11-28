@@ -12,7 +12,7 @@
  * （合成を待ってから撮る。ここが滑らかさの分かれ目）
  */
 
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import {
   createReadStream,
@@ -63,8 +63,18 @@ class CDP {
   static async connect(url) {
     const ws = new WebSocket(url);
     await new Promise((res, rej) => {
-      ws.addEventListener("open", res, { once: true });
-      ws.addEventListener("error", rej, { once: true });
+      // A dead target would otherwise leave this promise pending forever and
+      // stall the whole render with no error to report.
+      // （応答のない接続で永久に待たない）
+      const timer = setTimeout(() => rej(new Error(`CDP connect timeout: ${url}`)), 30000);
+      ws.addEventListener("open", () => {
+        clearTimeout(timer);
+        res();
+      }, { once: true });
+      ws.addEventListener("error", (e) => {
+        clearTimeout(timer);
+        rej(e);
+      }, { once: true });
     });
     return new CDP(ws);
   }
@@ -158,10 +168,22 @@ export async function openFilm(opt = {}) {
   const close = () => {
     if (closed) return;
     closed = true;
-    try {
-      chrome.kill();
-    } catch {
-      /* gone */
+    // `child.kill()` only terminates the browser process. Chromium's renderer,
+    // GPU and utility children survive it on Windows, so a run that restarts the
+    // browser accumulates orphaned trees until the machine is out of memory.
+    // taskkill /T takes the whole tree. （子プロセスごと確実に終了させる）
+    if (process.platform === "win32" && chrome.pid) {
+      try {
+        spawnSync("taskkill", ["/PID", String(chrome.pid), "/T", "/F"], { stdio: "ignore" });
+      } catch {
+        /* gone */
+      }
+    } else {
+      try {
+        chrome.kill("SIGKILL");
+      } catch {
+        /* gone */
+      }
     }
     try {
       server.close();

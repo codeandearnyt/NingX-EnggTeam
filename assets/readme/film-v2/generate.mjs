@@ -80,11 +80,14 @@ async function render() {
  * beat where something is already moving, so no segment opens on a dead frame.
  */
 const SEGMENTS = [
-  [0.5, 5.5], // mark already drawing, tagline, rule
+  // Opens mid-draw and ends on the last clean frame of the lockup: 5.70 is the
+  // last frame before the light sweep starts moving. A cut that opened at 0.0
+  // opened on a black stage. （0.8 は描画途中、5.7 はスイープ直前）
+  [0.8, 5.7], // mark drawing, wordmark, tagline, rule
   [6.3, 11.3], // the ring filling
   [14.4, 19.4], // specimens cycling
   [30.3, 35.6], // gate running, the fail
-  [39.8, 44.5], // terminal + page build
+  [39.8, 44.6], // terminal + page build
   [48.4, 53.4], // signature
 ];
 

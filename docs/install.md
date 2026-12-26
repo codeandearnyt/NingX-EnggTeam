@@ -34,6 +34,27 @@ echo '{"prompt":"make a website for me in glassmorphism UI"}' | python3 /path/to
 echo '{"prompt":"build me a 60fps landing page"}' | python3 /path/to/NingX-EnggTeam/hooks/keyword-trigger.py
 ```
 
+## Desktop app — wires every harness at once
+
+The **NingX Installer** (`desktop/`) does the global wiring for you. Install copies all 32 skills into each detected harness's skill directory and writes the managed keyword-rule block into its global instruction file; Update refreshes both; Uninstall removes them.
+
+| Harness | Skills | Instructions |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `~/.claude/CLAUDE.md` + optional plugin CLI |
+| Codex | `~/.agents/skills/` | `~/.codex/AGENTS.md` |
+| OpenCode | `~/.config/opencode/skills/` | `~/.config/opencode/AGENTS.md` |
+| Cursor | `~/.cursor/skills/` | `~/.cursor/rules/ningx-enggteam.mdc` |
+| Copilot / VS Code | `~/.copilot/skills/` + `~/.agents/skills/` | `~/.copilot/copilot-instructions.md` |
+| Antigravity | `~/.gemini/config/skills/` + `~/.agents/skills/` | `~/.gemini/AGENTS.md` |
+| Windsurf | `~/.agents/skills/` | `~/.codeium/windsurf/memories/global_rules.md` |
+
+```bash
+cd desktop
+npm install
+npm run build
+npm start
+```
+
 ## Claude Code
 
 ```bash
@@ -52,7 +73,7 @@ Verify:
 
 ```bash
 claude plugin list
-# ningx-enggteam 1.1.0  enabled
+# ningx-enggteam 1.2.0  enabled
 ```
 
 Then in a session:

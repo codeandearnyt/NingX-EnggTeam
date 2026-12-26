@@ -30,33 +30,33 @@ State lives in `~/.ningx-desktop`:
 ```
 ~/.ningx-desktop/
   source/      shallow clone of codeandearnyt/NingX-EnggTeam
-  state.json   installed, version, commit, installedAt
+  state.json   installed, version, commit, installedAt, wiring manifest
 ```
 
 | Button | What runs |
 |---|---|
-| **Install** | `git clone --depth 1` → `claude plugin marketplace add <source>` → `claude plugin install ningx-enggteam@ningx` → write state |
-| **Update** | `git fetch` + `git reset --hard origin/main` → `claude plugin marketplace update ningx` → `claude plugin update ningx-enggteam@ningx` |
+| **Install** | `git clone --depth 1` → copy all 32 skills into every detected harness's skill directory → write the managed keyword-rule block into its global instruction file → run the optional Claude Code plugin CLI if `claude` resolves → write state |
+| **Update** | `git fetch` + `git reset --hard origin/main` → refresh the skill copies and instruction blocks in every detected harness → refresh the optional Claude Code plugin |
 | **Reinstall** | Uninstall, then Install |
-| **Uninstall** | `claude plugin uninstall` → `claude plugin marketplace remove` → delete `source/` and `state.json` |
+| **Uninstall** | Remove the 32 NingX skill dirs and block out of every harness → `claude plugin uninstall` / `marketplace remove` when available → delete `source/` and `state.json` |
 
-Every step is optional-tolerant: a harness that is not installed is skipped with a warning, not a crash. If the Claude Code CLI is missing entirely, the repo is still downloaded and the log tells you to copy `AGENTS.md` manually.
+The install is the filesystem wiring: the skills are copied into the real skill directories and the rule block is written into the real instruction files, verified on disk, and recorded in `state.json`. Claude Code's plugin CLI is a second path only — it runs when `claude` resolves, and if the CLI is absent the skills are still installed into `~/.claude/skills`. Nothing is swallowed: copy errors fail the operation and the log names the file.
 
-The app never writes inside your projects. Claude Code stays the source of truth for what it has loaded.
+The app never writes inside your projects and never deletes skills it did not install.
 
-### Harness detection
+### Harness detection and wiring
 
-| Harness | Detected by | Wiring |
-|---|---|---|
-| Claude Code | `claude` on PATH, or `~/.claude` | marketplace + plugin |
-| Codex | `codex`, or `~/.codex` | `AGENTS.md` |
-| OpenCode | `opencode`, or `~/.config/opencode` | `instructions[]` |
-| Cursor | `cursor`, or `~/.cursor` | `.cursor/rules/*.mdc` |
-| Copilot / VS Code | `code`, or `~/.github` | `.github/copilot-instructions.md` |
-| Antigravity | `~/.antigravity` | `AGENTS.md` |
-| Windsurf | `~/.codeium/windsurf` | `AGENTS.md` |
+| Harness | Detected by | Skills copied to | Instructions written |
+|---|---|---|---|
+| Claude Code | `claude` on PATH, or `~/.claude` | `~/.claude/skills/` | `~/.claude/CLAUDE.md` (managed block) + optional plugin CLI |
+| Codex | `codex`, or `~/.codex` | `~/.agents/skills/` | `~/.codex/AGENTS.md` |
+| OpenCode | `opencode`, or `~/.config/opencode` | `~/.config/opencode/skills/` | `~/.config/opencode/AGENTS.md` |
+| Cursor | `cursor`, or `~/.cursor` | `~/.cursor/skills/` | `~/.cursor/rules/ningx-enggteam.mdc` (`alwaysApply: true`) |
+| Copilot / VS Code | `code`, or `~/.copilot` / `~/.github` | `~/.copilot/skills/` + `~/.agents/skills/` | `~/.copilot/copilot-instructions.md` |
+| Antigravity | `~/.antigravity` / `~/.gemini` | `~/.gemini/config/skills/` + `~/.agents/skills/` | `~/.gemini/AGENTS.md` |
+| Windsurf | `~/.codeium/windsurf` | `~/.agents/skills/` | `~/.codeium/windsurf/memories/global_rules.md` (compact block under the 6,000-char limit) |
 
-Detection is deliberately shallow. A wrong "installed" badge is worse than a missing one.
+Detection is deliberately shallow. A wrong "installed" badge is worse than a missing one — and the wired badge is computed from the files on disk (skills present + managed block present), never from a state flag.
 
 ### Two kinds of update
 
@@ -107,7 +107,7 @@ A `workflow_dispatch` run builds all three without publishing, which is the chea
 
 There are two checks, both runnable without clicking anything.
 
-**1. Operations, against a throwaway HOME.** Clones the real repo, checks the state file, updates, reinstalls, uninstalls, and asserts the filesystem each time. `claude` is removed from PATH so it exercises the no-harness branch.
+**1. Operations, against a throwaway HOME.** Seeds one config dir per harness, strips `claude` from PATH, clones the local checkout (or GitHub when no checkout is beside it), and asserts every skill file and managed block after install, update, reinstall, and uninstall.
 
 ```bash
 # from desktop/
@@ -191,7 +191,8 @@ desktop/
     preload.ts           the only bridge; operation names are a closed set
     core/
       exec.ts            where/which, spawn, .cmd wrapper, line streaming
-      harnesses.ts       detection
+      harnesses.ts       detection + wiring targets
+      wire.ts            real installer: skill copy, managed rule blocks, removal
       installer.ts       install / uninstall / reinstall / update + state
       updater.ts         app self-update via electron-updater
   src/
@@ -209,7 +210,7 @@ desktop/
 ## Notes
 
 - **git is required.** The installer pulls with git. If it is missing the app says so in a banner instead of failing silently.
-- **`claude` is required for the plugin half.** Without it you get the repo and a warning, which is still useful — `AGENTS.md` works on its own.
+- **`claude` is optional.** Skills and rules are copied and written directly; the Claude Code plugin CLI only adds hooks and slash commands when the binary is on PATH.
 - **Windows `.cmd` shims.** npm-global CLIs are `.cmd` files, which Node refuses to spawn directly since the CVE-2024-27980 fix. `exec.ts` wraps them in `cmd.exe /d /s /c` with the whole command in one extra pair of quotes, which `/s` strips back off.
 - **Unsigned builds.** Windows SmartScreen and macOS Gatekeeper will warn on first launch. Signing needs a certificate; the build works without one.
 - **macOS artifacts need macOS.** CI covers it. Cross-building a `.dmg` from Windows is not supported.

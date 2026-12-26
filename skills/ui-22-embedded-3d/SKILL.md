@@ -1,6 +1,6 @@
 ---
 name: ui-22-embedded-3d
-description: Embed a real 3D model in a page with Three.js or Spline, with a strict performance budget and a fallback. Use for product showcases, hero objects, configurators, and any page where the reference standard is spline.design and a static render would not show enough. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - embedded 3d, 3d model, 3d models, 3d hero, 3d product, three.js, threejs, three js, spline, spline.design, glb, gltf, product configurator, model viewer
+description: Embed a real 3D model in a page with Three.js or Spline, with a strict performance budget and a fallback. Use for product showcases, hero objects, configurators, and any page where the reference standard is spline.design and a static render would not show enough. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - embedded 3d, 3d model, 3d models, 3d hero, 3d product, three.js, threejs, three js, spline, spline.design, glb, gltf, product configurator, model viewer, react three fiber, r3f, 3d viewer, 3d object, interactive 3d, 3d website, 3d product viewer, web 3d, 3d scene
 metadata:
   origin: ningx
   ui-type: 22

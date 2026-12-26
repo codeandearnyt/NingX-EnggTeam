@@ -1,6 +1,6 @@
 ---
 name: ui-17-claymorphism
-description: Build claymorphism UI with soft inflated 3D volumes, large radii, and pastel fills that look moulded rather than drawn. Use for consumer apps, education, fintech onboarding, and any page where the reference standard is pitch.com and flat cards would feel cold. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - claymorphism, claymorphic, claymorphism ui, clay ui, clay 3d, clay style, inflated 3d, soft 3d, pastel 3d, pitch style
+description: Build claymorphism UI with soft inflated 3D volumes, large radii, and pastel fills that look moulded rather than drawn. Use for consumer apps, education, fintech onboarding, and any page where the reference standard is pitch.com and flat cards would feel cold. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - claymorphism, claymorphic, claymorphism ui, clay ui, clay 3d, clay style, inflated 3d, soft 3d, pastel 3d, pitch style, claymorph, clay design, clay, puffy, squishy, rounded 3d, cute 3d, clay icons, blobby
 metadata:
   origin: ningx
   ui-type: 17

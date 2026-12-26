@@ -1,6 +1,6 @@
 ---
 name: ui-15-neumorphism
-description: Build neumorphic soft UI where elements are extruded from a single surface using paired light and dark shadows. Use for smart-home controls, audio hardware, calculator-style tools, and any page where the reference standard is neumorphism.io and monochrome tactility is the goal. Includes the contrast limits that make it shippable. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - neumorphism, neumorphic, neomorphic, neumorphism ui, soft ui, soft-ui, soft ui design, extruded ui, soft shadows ui, neumorphism.io
+description: Build neumorphic soft UI where elements are extruded from a single surface using paired light and dark shadows. Use for smart-home controls, audio hardware, calculator-style tools, and any page where the reference standard is neumorphism.io and monochrome tactility is the goal. Includes the contrast limits that make it shippable. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - neumorphism, neumorphic, neomorphic, neumorphism ui, soft ui, soft-ui, soft ui design, extruded ui, soft shadows ui, neumorphism.io, neomorph, soft shadows, pressed in, debossed, embossed ui, clay buttons, soft plastic ui
 metadata:
   origin: ningx
   ui-type: 15

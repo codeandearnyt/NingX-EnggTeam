@@ -1,6 +1,6 @@
 ---
 name: ui-10-bento-grid
-description: Build bento grid UI where a fixed asymmetric panel composition presents several ideas as one object. Use for product feature sections, dashboards, app landing pages, and any page where the reference standard is linear.app and a uniform card row would waste the space. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - bento, bento grid, bento-box, bento box, bento layout, bento ui, bento cards, asymmetric grid, feature grid, linear style, apple bento
+description: Build bento grid UI where a fixed asymmetric panel composition presents several ideas as one object. Use for product feature sections, dashboards, app landing pages, and any page where the reference standard is linear.app and a uniform card row would waste the space. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - bento, bento grid, bento-box, bento box, bento layout, bento ui, bento cards, asymmetric grid, feature grid, linear style, apple bento, bento website, bento landing, feature tiles, feature cards grid, tile grid, tiles layout, modular grid, dashboard grid, widget grid
 metadata:
   origin: ningx
   ui-type: 10

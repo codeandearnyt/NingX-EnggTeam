@@ -7,16 +7,26 @@ What loads where, and what you have to wire yourself.
 | Harness | `AGENTS.md` | `skills/` | `rules/` | `agents/` | `commands/` | Hooks |
 |---|---|---|---|---|---|---|
 | **Claude Code** | auto | auto | auto | auto | auto | auto via `hooks.json` |
-| **Codex** | auto | manual path | manual path | — | — | — |
-| **OpenCode** | auto | manual path | via `instructions` | — | — | — |
-| **Cursor** | via `.cursor/rules` | manual path | convert to `.mdc` | — | — | — |
-| **Copilot** | `.github/copilot-instructions.md` | manual path | manual path | — | — | — |
-| **Windsurf** | auto or `.windsurfrules` | manual path | manual path | — | — | — |
-| **Antigravity** | auto | manual path | manual path | — | — | — |
+| **Codex** | auto | global Agent Skills | via `AGENTS.md` | — | — | — |
+| **OpenCode** | auto | global skills dir | via `instructions` | — | — | — |
+| **Cursor** | via `.cursor/rules` | global skills dir | `.mdc` rule | — | — | — |
+| **Copilot** | `copilot-instructions.md` | global skills dir | instructions file | — | — | — |
+| **Windsurf** | auto or `.windsurfrules` | global Agent Skills | `global_rules.md` | — | — | — |
+| **Antigravity** | auto | global skills dir | via `AGENTS.md` | — | — | — |
 | **Qoder** | auto | manual path | manual path | — | — | — |
 | **Anything else** | paste into system prompt | paste the skill | paste the rule | paste the role | — | run by hand |
 
-"Auto" means the harness reads the file from the repo root without configuration. "Manual path" means you reference the file in the prompt or the harness config.
+"Auto" means the harness reads the file from the repo root without configuration. The **NingX Installer** (`desktop/`) wires the global paths below on Install / Update and reverses them on Uninstall.
+
+| Harness | Skill directories | Instruction target |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `~/.claude/CLAUDE.md` (+ optional plugin CLI) |
+| Codex | `~/.agents/skills/` | `~/.codex/AGENTS.md` |
+| OpenCode | `~/.config/opencode/skills/` | `~/.config/opencode/AGENTS.md` |
+| Cursor | `~/.cursor/skills/` | `~/.cursor/rules/ningx-enggteam.mdc` |
+| Copilot / VS Code | `~/.copilot/skills/`, `~/.agents/skills/` | `~/.copilot/copilot-instructions.md` |
+| Antigravity | `~/.gemini/config/skills/`, `~/.agents/skills/` | `~/.gemini/AGENTS.md` |
+| Windsurf | `~/.agents/skills/` | `~/.codeium/windsurf/memories/global_rules.md` |
 
 ## Claude Code — full support
 
@@ -38,9 +48,9 @@ Then the commands exist:
 
 ## Codex
 
-Codex reads `AGENTS.md` at the repo root. It does not discover `skills/`.
+Codex reads `AGENTS.md` at the repo root and discovers global Agent Skills in `~/.agents/skills/` — the desktop installer copies all 32 there and writes the keyword block into `~/.codex/AGENTS.md`.
 
-Two options:
+Without the app, two options:
 
 **Per-project copy** — simplest, but the copy drifts:
 
@@ -58,7 +68,9 @@ Build the landing page to that standard.
 
 ## OpenCode
 
-`opencode.jsonc` takes an `instructions` array. Point it at the constitution and the rules:
+OpenCode reads `~/.config/opencode/AGENTS.md` and global skills in `~/.config/opencode/skills/` — both written by the desktop installer.
+
+`opencode.jsonc` also takes an `instructions` array. Point it at the constitution and the rules:
 
 ```jsonc
 {
@@ -76,7 +88,9 @@ Load all rules only if you want the full weight. Three or four is usually enough
 
 ## Cursor
 
-Cursor wants `.cursor/rules/*.mdc` with frontmatter. Convert:
+The desktop installer writes `~/.cursor/skills/` and an always-apply rule at `~/.cursor/rules/ningx-enggteam.mdc`.
+
+For per-project rules, Cursor wants `.cursor/rules/*.mdc` with frontmatter. Convert:
 
 ```bash
 mkdir -p .cursor/rules
@@ -92,6 +106,10 @@ Also drop `AGENTS.md` in the project root — newer Cursor builds read it.
 
 ## Copilot / VS Code
 
+The desktop installer writes `~/.copilot/copilot-instructions.md`, `~/.copilot/skills/`, and `~/.agents/skills/`.
+
+For a single project:
+
 ```bash
 mkdir -p .github
 cp /path/to/NingX-EnggTeam/AGENTS.md .github/copilot-instructions.md
@@ -101,7 +119,13 @@ For file-scoped instructions, `.github/instructions/*.instructions.md` with a `a
 
 ## Antigravity
 
-Reads `AGENTS.md` from the workspace root. Copy it in and point the agent at a skill path when a page needs a specific type.
+The desktop installer writes `~/.gemini/AGENTS.md`, `~/.gemini/config/skills/`, and `~/.agents/skills/`.
+
+It also reads `AGENTS.md` from the workspace root. Copy it in and point the agent at a skill path when a page needs a specific type.
+
+## Windsurf
+
+The desktop installer writes a compact keyword block into `~/.codeium/windsurf/memories/global_rules.md` (kept under Windsurf's 6,000-character limit) and copies skills into `~/.agents/skills/`.
 
 ## The universal fallback
 
@@ -118,9 +142,10 @@ The rules do not depend on the harness. They are text.
 
 | Thing | Why |
 |---|---|
-| Automatic skill discovery | Only Claude Code's plugin loader does this |
-| Automatic hooks | Only Claude Code fires `PreToolUse` |
+| Automatic hooks | Only Claude Code fires `PreToolUse` / `UserPromptSubmit` |
 | `/command` slash commands | Only Claude Code and OpenCode resolve these |
 | Subagent spawning | Only Claude Code and OpenCode have a mechanism |
+
+Skill discovery is no longer on this list: the desktop installer copies every `SKILL.md` (with its keyword-triggered description) into each harness's global skills directory, and the keyword rule block makes the load mandatory in every session.
 
 Everything else — the constitution, the 24 types, the craft skills, the rules, the checklists — is portable text.

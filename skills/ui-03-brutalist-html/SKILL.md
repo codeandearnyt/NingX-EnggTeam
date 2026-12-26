@@ -1,6 +1,6 @@
 ---
 name: ui-03-brutalist-html
-description: Build brutalist HTML UI using browser defaults deliberately, with zero aesthetic CSS. Use for legal pages, investor relations, plain-text-first products, documentation, or any page where the reference standard is berkshirehathaway.com and polish would be a lie. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - brutalist html, brutalist website, brutalist web, brutalist, browser defaults, browser default, zero css, unstyled html, plain html, html only, berkshire hathaway style
+description: Build brutalist HTML UI using browser defaults deliberately, with zero aesthetic CSS. Use for legal pages, investor relations, plain-text-first products, documentation, or any page where the reference standard is berkshirehathaway.com and polish would be a lie. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - brutalist html, brutalist website, brutalist web, brutalist, browser defaults, browser default, zero css, unstyled html, plain html, html only, berkshire hathaway style, brutalism, no css, html-only, striped html, old school html, 1995 website
 metadata:
   origin: ningx
   ui-type: 3

@@ -1,6 +1,6 @@
 ---
 name: ui-18-skeuomorphism
-description: Build skeuomorphic UI where interface elements imitate real materials with consistent physical lighting. Use for craft and hardware brands, editorial products, audio tools, and any page where the reference standard is teenage.engineering and material honesty carries the brand. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - skeuomorphism, skeuomorphic, skeuomorphism ui, skeuomorphic ui, realistic textures, leather texture, hardware ui, teenage engineering style, tactile ui, physical material ui
+description: Build skeuomorphic UI where interface elements imitate real materials with consistent physical lighting. Use for craft and hardware brands, editorial products, audio tools, and any page where the reference standard is teenage.engineering and material honesty carries the brand. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - skeuomorphism, skeuomorphic, skeuomorphism ui, skeuomorphic ui, realistic textures, leather texture, hardware ui, teenage engineering style, tactile ui, physical material ui, skeuomorph, realistic, photorealistic ui, knobs and dials, dial, knob, metallic, brushed metal, stitched leather, paper texture, analog, vinyl
 metadata:
   origin: ningx
   ui-type: 18

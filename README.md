@@ -279,7 +279,7 @@ If you would rather click than type. One Aqua window, the same on Windows, macOS
 <img src="https://raw.githubusercontent.com/codeandearnyt/NingX-EnggTeam/main/assets/readme/desktop.png" alt="NingX Installer — Aqua interface" width="720" />
 </div>
 
-Four buttons — **Install**, **Update**, **Reinstall**, **Uninstall**. It clones this repo into `~/.ningx-desktop`, registers the marketplace, and installs the plugin. Update pulls from GitHub on every press.
+Four buttons — **Install**, **Update**, **Reinstall**, **Uninstall**. It clones this repo into `~/.ningx-desktop`, copies all 32 skills into every detected harness's skill directory, writes the keyword rules into its global instructions, and registers the Claude Code plugin when the CLI is present. Update pulls from GitHub on every press and re-wires every harness.
 
 ```bash
 cd desktop

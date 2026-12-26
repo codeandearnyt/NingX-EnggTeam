@@ -1,6 +1,6 @@
 ---
 name: ui-04-pure-flat
-description: Build pure flat design UI where color fields and type carry all hierarchy with no shadow, gradient, or texture. Use for brand-forward marketing pages, consumer products, and any page where the reference standard is mailchimp.com and depth would muddy the message. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - pure flat, flat design, flat ui, flat website, no gradients, no shadows, flat colors, mailchimp style, flat color
+description: Build pure flat design UI where color fields and type carry all hierarchy with no shadow, gradient, or texture. Use for brand-forward marketing pages, consumer products, and any page where the reference standard is mailchimp.com and depth would muddy the message. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - pure flat, flat design, flat ui, flat website, no gradients, no shadows, flat colors, mailchimp style, flat color, no gradient, flat colours, flat colour, flat illustration, solid colors, 2d flat, minimal shadow
 metadata:
   origin: ningx
   ui-type: 4

@@ -1,6 +1,6 @@
 ---
 name: ui-13-aurora-mesh-gradient
-description: Build aurora and mesh gradient UI where soft multi-stop color fields behave like light behind crisp content. Use for technical products that need warmth, fintech landing pages, AI products, and any page where the reference standard is stripe.com and a flat background would feel inert. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - aurora, aurora gradient, aurora background, aurora ui, mesh gradient, mesh-gradient, gradient mesh, gradient background, mesh background, mesh ui, soft gradient, glow gradient, stripe style
+description: Build aurora and mesh gradient UI where soft multi-stop color fields behave like light behind crisp content. Use for technical products that need warmth, fintech landing pages, AI products, and any page where the reference standard is stripe.com and a flat background would feel inert. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - aurora, aurora gradient, aurora background, aurora ui, mesh gradient, mesh-gradient, gradient mesh, gradient background, mesh background, mesh ui, soft gradient, glow gradient, stripe style, blurred gradient, colorful gradient, vibrant gradient, stripe-like, gradient hero, ambient gradient, glow, glowing orbs, blob background
 metadata:
   origin: ningx
   ui-type: 13

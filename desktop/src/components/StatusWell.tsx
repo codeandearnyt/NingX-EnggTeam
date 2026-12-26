@@ -32,7 +32,8 @@ export default function StatusWell({ lines }: StatusWellProps) {
     >
       {lines.length === 0 ? (
         <span className="well__empty">
-          Nothing yet. Press Install to pull the repo and register the plugin.
+          Nothing yet. Press Install to pull the repo, copy every skill into each
+          detected harness, and write the keyword rules.
         </span>
       ) : (
         lines.map((line, index) => (

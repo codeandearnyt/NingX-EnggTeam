@@ -1,6 +1,6 @@
 ---
 name: ui-01-terminal-cli
-description: Build text-only terminal/CLI-style web UI where information density is the aesthetic. Use for news lists, changelogs, docs indexes, hacker-tool landing pages, or any page where the reference standard is ycombinator.com and decoration would be a downgrade. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - terminal ui, terminal style, terminal-cli, cli ui, cli style, text-only, text only, ycombinator, hacker news style, news list, changelog page, docs index, monospace list, raw html list
+description: Build text-only terminal/CLI-style web UI where information density is the aesthetic. Use for news lists, changelogs, docs indexes, hacker-tool landing pages, or any page where the reference standard is ycombinator.com and decoration would be a downgrade. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - terminal ui, terminal style, terminal-cli, cli ui, cli style, text-only, text only, ycombinator, hacker news style, news list, changelog page, docs index, monospace list, raw html list, terminal website, cli website, hackernews style, console look, command line look, hacker style, developer docs look, man page look
 metadata:
   origin: ningx
   ui-type: 1

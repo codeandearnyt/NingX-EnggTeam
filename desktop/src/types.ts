@@ -21,6 +21,9 @@ export interface Harness {
   bin: string | null;
   wiring: string;
   managed: boolean;
+  wired: boolean;
+  skills: number;
+  targets: string[];
 }
 
 export interface Status {

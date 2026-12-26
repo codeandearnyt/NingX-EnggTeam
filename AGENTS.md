@@ -207,6 +207,7 @@ Every skill in `skills/` carries trigger keywords in its `description` frontmatt
 - **`60fps`, `60 fps`, `60-fps`, `build in 60fps`** → load `skills/sixty-fps-web-motion/SKILL.md` immediately. It is the only skill with an enforced auditor: before reporting done, run `python3 skills/sixty-fps-web-motion/scripts/audit_60fps.py <target>` and fix every `ERROR`.
 - **Multiple matches load multiple skills.** The two-UI-type-per-page budget still holds; three style keywords mean pick the two the brief needs and name them.
 - **Claude Code automates this.** `hooks/keyword-trigger.py` runs on `UserPromptSubmit` and injects the matched `SKILL.md` paths into context. The rule exists so every other harness behaves the same way from `AGENTS.md` alone.
+- **Matching is loose on purpose.** Case-insensitive, plurals and derivative stems count (`glassmorphism` = `glassmorphic`, `paginate` = `pagination`), separators are optional (`glass ui` = `glass-ui` = `glassui`, `60 fps` = `60-fps` = `60fps`), and any UI-type hit also loads the web baseline. The NingX Installer (`desktop/`) copies all 32 skills and a keyword rule block into every detected harness's global paths on Install / Update.
 
 ---
 

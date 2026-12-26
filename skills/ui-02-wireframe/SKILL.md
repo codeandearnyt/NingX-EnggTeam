@@ -1,6 +1,6 @@
 ---
 name: ui-02-wireframe
-description: Build deliberately low-fidelity wireframe UI where structure is proven before styling. Use for IA proposals, stakeholder alignment decks, UX specs, and any page where showing polished visuals would invite the wrong conversation. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - wireframe, wireframes, low-fidelity, low fidelity, lo-fi, lofi, ux spec, ia proposal, stakeholder mockup, wireframe ui, wireframe website
+description: Build deliberately low-fidelity wireframe UI where structure is proven before styling. Use for IA proposals, stakeholder alignment decks, UX specs, and any page where showing polished visuals would invite the wrong conversation. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - wireframe, wireframes, low-fidelity, low fidelity, lo-fi, lofi, ux spec, ia proposal, stakeholder mockup, wireframe ui, wireframe website, wireframing, grey boxes, gray boxes, placeholder layout, rough layout, balsamiq style
 metadata:
   origin: ningx
   ui-type: 2

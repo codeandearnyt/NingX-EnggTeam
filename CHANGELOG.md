@@ -6,6 +6,36 @@ All notable changes to NingX-EnggTeam. Format follows [Keep a Changelog](https:/
 
 ---
 
+## [1.2.0] — 2026-12-26
+
+### Added
+
+- **Desktop installer really installs now.** `desktop/electron/core/wire.ts` copies all 32 `skills/*/` directories into every detected harness's skill directory, writes a managed keyword-rule block (`<!-- ningx-enggteam:begin/end -->`) into each harness's global instruction file, verifies the copied `SKILL.md` files, and records the wiring manifest in `state.json`. Claude Code's `claude plugin ...` commands are now a best-effort second path, never the install.
+  - Harness targets: Claude Code `~/.claude/skills/` + `~/.claude/CLAUDE.md`; Codex `~/.agents/skills/` + `~/.codex/AGENTS.md`; OpenCode `~/.config/opencode/skills/` + `~/.config/opencode/AGENTS.md`; Cursor `~/.cursor/skills/` + `~/.cursor/rules/ningx-enggteam.mdc`; Copilot / VS Code `~/.copilot/skills/` + `~/.agents/skills/` + `~/.copilot/copilot-instructions.md`; Antigravity `~/.gemini/config/skills/` + `~/.agents/skills/` + `~/.gemini/AGENTS.md`; Windsurf `~/.agents/skills/` + `~/.codeium/windsurf/memories/global_rules.md` (compact block, under the 6,000-char limit).
+  - Update re-copies skills and re-writes blocks; Uninstall strips the managed blocks (deleting files it created) and deletes the 32 NingX skill dirs, then removes the source tree and state.
+  - Failures now fail the operation and name the file; they are no longer swallowed by optional steps.
+  - `harnesses.ts` detects `.copilot`, `.gemini`, `.codeium/windsurf`; `status()` reports per-harness `wired`, `skills`, `targets` computed from files on disk.
+  - UI: harness cards show wired state and skill count, chips show `detected · wired`.
+- **Keyword triggers v2 — broader, looser matching across all 32 skills.** `references/keyword-triggers.json` v2.0.0: 89 baseline keywords and 715 skill keywords (up from 87 / ~470). Every `SKILL.md` description regenerated with the expanded list.
+  - `hooks/keyword-trigger.py`: separator-optional matching (`glass ui` = `glass-ui` = `glassui`, `60 fps` = `60-fps` = `60fps`), plural/derivative stem regexes (`paginate` ↔ `pagination`), compact no-space form, UI-type hit implies the web baseline, `MAX_SKILLS` raised 32 → 64.
+  - `rules/keyword-triggers.md` and `references/keyword-triggers.md` regenerated; Hinglish prompts like `ek website banao glassmorphism me` now load `ui-14-glassmorphism` + baseline.
+
+### Changed
+
+- `desktop/README.md`, `docs/install.md`, `docs/harnesses.md`, `README.md` — desktop wiring table and verify steps updated to the real filesystem install.
+- `AGENTS.md` §6.6 — documents loose matching and the desktop installer wiring.
+- `desktop/package.json` 1.0.2; plugin/marketplace/VERSION 1.2.0.
+
+### Verified
+
+- `cd desktop && npm run typecheck` — clean on both tsconfigs.
+- `npm run build` — main + renderer built (35 modules).
+- `node scripts/smoke.js` against a throwaway HOME with `claude` stripped from PATH: **SMOKE PASSED**, 0 failures, 7 harnesses detected and wired, 32 skills copied into all 6 skill dirs, 7 rule files written, update/reinstall/uninstall all clean.
+- All 32 `skills/*/SKILL.md` frontmatters parse as YAML with `MANDATORY KEYWORD TRIGGER`.
+- `hooks/keyword-trigger.py` tested on 15 prompts including Hinglish, single words (`glassmorphism`, `bento`), `60fps smooth scroll chahiye`, `shader background wala hero`.
+
+---
+
 ## [1.1.0] — 2026-12-26
 
 ### Added

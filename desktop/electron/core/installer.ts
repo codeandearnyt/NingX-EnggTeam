@@ -6,9 +6,10 @@
  *   source/      a shallow clone of the NingX-EnggTeam repo
  *   state.json   what was installed, when, and at which commit
  *
- * The app never writes inside the user's projects. Claude Code is wired through
- * its own plugin commands, so the harness stays the source of truth for what it
- * has loaded.
+ * The app never writes inside the user's projects. Every detected harness gets
+ * the 32 skills copied into its real skill directory and the keyword trigger
+ * rules written into its real global instruction file; Claude Code's plugin CLI
+ * runs as an optional second path when the binary is on PATH.
  *
  * Made by Nitin Sharma.
  */
@@ -20,8 +21,12 @@ import path from "node:path";
 
 import { execCapture, execStream, which } from "./exec";
 import { detectHarnesses, type Harness } from "./harnesses";
+import { installWiring, removeWiring, type WireManifest } from "./wire";
 
-export const REPO_URL = "https://github.com/codeandearnyt/NingX-EnggTeam.git";
+// Smoke tests point NINGX_REPO_URL at a local checkout so they prove the
+// installer against the working tree without waiting on a push.
+export const REPO_URL =
+  process.env["NINGX_REPO_URL"] || "https://github.com/codeandearnyt/NingX-EnggTeam.git";
 export const REPO_LABEL = "codeandearnyt/NingX-EnggTeam";
 export const PLUGIN_ID = "ningx-enggteam@ningx";
 export const MARKETPLACE = "ningx";
@@ -38,6 +43,7 @@ export interface InstallState {
   commit: string | null;
   installedAt: string | null;
   sourceDir: string;
+  wiring: WireManifest | null;
 }
 
 export interface Status extends InstallState {
@@ -66,6 +72,7 @@ async function readState(): Promise<InstallState> {
     commit: null,
     installedAt: null,
     sourceDir: SOURCE,
+    wiring: null,
   };
 
   try {
@@ -77,6 +84,7 @@ async function readState(): Promise<InstallState> {
       commit: parsed.commit ?? null,
       installedAt: parsed.installedAt ?? null,
       sourceDir: SOURCE,
+      wiring: parsed.wiring ?? null,
     };
   } catch {
     return empty;
@@ -192,6 +200,33 @@ export async function status(appVersion: string): Promise<Status> {
   };
 }
 
+/**
+ * Claude Code's plugin CLI is a second path: it only runs when the binary
+ * resolves, and a failure is logged as a warning because the real install
+ * already copied every skill into ~/.claude/skills and wrote CLAUDE.md.
+ */
+async function registerClaudePlugin(log: Logger): Promise<void> {
+  const claudeBin = await claude();
+  if (!claudeBin) {
+    log({
+      level: "info",
+      text: "Claude Code CLI not on PATH — skills were still installed into ~/.claude/skills.",
+    });
+    return;
+  }
+
+  log({ level: "info", text: "Registering the Claude Code plugin (optional path)" });
+  const added = await step(log, claudeBin, ["plugin", "marketplace", "add", SOURCE], {
+    optional: true,
+  });
+  if (!added) {
+    await step(log, claudeBin, ["plugin", "marketplace", "update", MARKETPLACE], {
+      optional: true,
+    });
+  }
+  await step(log, claudeBin, ["plugin", "install", PLUGIN_ID], { optional: true });
+}
+
 async function doInstall(log: Logger): Promise<void> {
   const gitBin = await git();
 
@@ -207,62 +242,36 @@ async function doInstall(log: Logger): Promise<void> {
     await step(log, gitBin, ["clone", "--depth", "1", REPO_URL, SOURCE]);
   }
 
-  const claudeBin = await claude();
-  if (!claudeBin) {
-    log({
-      level: "warn",
-      text: "Claude Code CLI not found — the repo is downloaded but no plugin was registered.",
-    });
-    log({
-      level: "info",
-      text: `Copy ${path.join(SOURCE, "AGENTS.md")} into any project to use it manually.`,
-    });
-  } else {
-    log({ level: "info", text: "Registering the marketplace" });
-    const added = await step(
-      log,
-      claudeBin,
-      ["plugin", "marketplace", "add", SOURCE],
-      { optional: true },
-    );
-    if (!added) {
-      await step(
-        log,
-        claudeBin,
-        ["plugin", "marketplace", "update", MARKETPLACE],
-        { optional: true },
-      );
-    }
-
-    log({ level: "info", text: "Installing the plugin" });
-    await step(log, claudeBin, ["plugin", "install", PLUGIN_ID], {
-      optional: true,
-    });
-  }
+  log({ level: "info", text: "Wiring skills into every detected harness" });
+  const wiring = await installWiring(log, SOURCE);
+  await registerClaudePlugin(log);
 
   await writeState({
     installed: true,
     version: await versionOf(),
     commit: await headCommit(),
     installedAt: new Date().toISOString(),
+    wiring,
   });
 
-  log({ level: "ok", text: "Installed." });
+  log({ level: "ok", text: `Installed — ${wiring.harnesses.length} harness(es) wired.` });
 }
 
 async function doUninstall(log: Logger): Promise<void> {
-  const claudeBin = await claude();
+  const state = await readState();
 
+  log({ level: "info", text: "Removing installed skills and rules" });
+  await removeWiring(log, state.wiring);
+
+  const claudeBin = await claude();
   if (claudeBin) {
-    log({ level: "info", text: "Removing the plugin" });
+    log({ level: "info", text: "Removing the Claude Code plugin" });
     await step(log, claudeBin, ["plugin", "uninstall", PLUGIN_ID], {
       optional: true,
     });
     await step(log, claudeBin, ["plugin", "marketplace", "remove", MARKETPLACE], {
       optional: true,
     });
-  } else {
-    log({ level: "warn", text: "Claude Code CLI not found — skipping plugin removal." });
   }
 
   log({ level: "info", text: `Deleting ${SOURCE}` });
@@ -285,9 +294,12 @@ async function doUpdate(log: Logger): Promise<void> {
   await step(log, gitBin, ["-C", SOURCE, "fetch", "--depth", "1", "origin", "main"]);
   await step(log, gitBin, ["-C", SOURCE, "reset", "--hard", "origin/main"]);
 
+  log({ level: "info", text: "Refreshing skills and rules in every detected harness" });
+  const wiring = await installWiring(log, SOURCE);
+
   const claudeBin = await claude();
   if (claudeBin) {
-    log({ level: "info", text: "Refreshing the marketplace" });
+    log({ level: "info", text: "Refreshing the Claude Code plugin" });
     await step(log, claudeBin, ["plugin", "marketplace", "update", MARKETPLACE], {
       optional: true,
     });
@@ -299,9 +311,10 @@ async function doUpdate(log: Logger): Promise<void> {
     version: await versionOf(),
     commit: await headCommit(),
     installedAt: new Date().toISOString(),
+    wiring,
   });
 
-  log({ level: "ok", text: "Updated." });
+  log({ level: "ok", text: `Updated — ${wiring.harnesses.length} harness(es) wired.` });
 }
 
 export async function run(

@@ -107,6 +107,7 @@ export default function App() {
   const version = status?.version ?? "—";
   const commit = status?.commit ? status.commit.slice(0, 7) : "—";
   const detectedCount = status?.harnesses.filter((h) => h.detected).length ?? 0;
+  const wiredCount = status?.harnesses.filter((h) => h.wired).length ?? 0;
 
   return (
     <div className="shell">
@@ -128,6 +129,7 @@ export default function App() {
               <span className="chip">v{version}</span>
               <span className="chip">commit {commit}</span>
               <span className="chip">{detectedCount} harnesses</span>
+              <span className="chip">{wiredCount} wired</span>
               {status?.updateAvailable ? (
                 <span className="chip chip--warn">update available</span>
               ) : null}
@@ -176,7 +178,9 @@ export default function App() {
         <section className="panel">
           <div className="panel__head">
             <h2 className="panel__title">Harnesses on this machine</h2>
-            <span className="chip chip--mute">{detectedCount} detected</span>
+            <span className="chip chip--mute">
+              {detectedCount} detected · {wiredCount} wired
+            </span>
           </div>
           <div className="panel__body">
             <HarnessList harnesses={status?.harnesses ?? []} />

@@ -1,6 +1,6 @@
 ---
 name: ui-05-swiss-grid
-description: Build minimalist Swiss-grid UI where restraint signals authority and the grid is felt but never drawn. Use for premium commerce, editorial products, portfolios, and any page where the reference standard is aesop.com and generous space is the design. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - swiss grid, swiss-grid, swiss style, swiss design, swiss, minimalist, minimalist ui, minimal ui, minimal website, aesop style
+description: Build minimalist Swiss-grid UI where restraint signals authority and the grid is felt but never drawn. Use for premium commerce, editorial products, portfolios, and any page where the reference standard is aesop.com and generous space is the design. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - swiss grid, swiss-grid, swiss style, swiss design, swiss, minimalist, minimalist ui, minimal ui, minimal website, aesop style, international typographic, minimalism, minimal design, grid based, grid-based, editorial grid, clean minimal
 metadata:
   origin: ningx
   ui-type: 5

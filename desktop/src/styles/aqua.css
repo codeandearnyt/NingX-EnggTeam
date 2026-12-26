@@ -494,6 +494,10 @@ button {
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
+.harness--wired {
+  border-color: #8fc9a0;
+}
+
 .harness__text {
   display: flex;
   flex-direction: column;

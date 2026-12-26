@@ -1,6 +1,6 @@
 /**
- * HarnessList.tsx — what is on this machine, and how the plugin reaches it.
- * このマシンにあるハーネスと、プラグインの届き方。
+ * HarnessList.tsx — what is on this machine, and whether the skills are wired.
+ * このマシンにあるハーネスと、スキルの配線状態。
  *
  * Made by Nitin Sharma.
  */
@@ -21,14 +21,23 @@ export default function HarnessList({ harnesses }: HarnessListProps) {
       {harnesses.map((harness) => (
         <div
           key={harness.id}
-          className={`harness${harness.detected ? "" : " harness--off"}`}
-          title={harness.bin ?? harness.wiring}
+          className={`harness${harness.detected ? "" : " harness--off"}${
+            harness.wired ? " harness--wired" : ""
+          }`}
+          title={harness.targets.join("\n") || harness.bin || harness.wiring}
         >
           <span className="harness__led" aria-hidden="true" />
           <span className="harness__text">
-            <span className="harness__label">{harness.label}</span>
+            <span className="harness__label">
+              {harness.label}
+              {harness.wired ? ` · ${harness.skills} skills` : ""}
+            </span>
             <span className="harness__wiring">
-              {harness.detected ? harness.wiring : "not found"}
+              {!harness.detected
+                ? "not found"
+                : harness.wired
+                  ? `installed — ${harness.wiring}`
+                  : `not wired — ${harness.wiring}`}
             </span>
           </span>
         </div>

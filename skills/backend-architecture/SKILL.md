@@ -1,6 +1,6 @@
 ---
 name: backend-architecture
-description: Design a backend that holds — layering, request validation at the boundary, authorization placement, error contracts, pagination, migrations, and secrets. Use when adding an endpoint, designing a schema, or reviewing a service before it takes real traffic. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - backend, back-end, backend architecture, api design, rest api, endpoint, endpoints, database schema, migrations, pagination, authorization, request validation, server architecture, api auth, backend api
+description: Design a backend that holds — layering, request validation at the boundary, authorization placement, error contracts, pagination, migrations, and secrets. Use when adding an endpoint, designing a schema, or reviewing a service before it takes real traffic. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - backend, back-end, backend architecture, api design, rest api, endpoint, endpoints, database schema, migrations, pagination, authorization, request validation, server architecture, api auth, backend api, rest endpoint, api endpoint, database design, schema design, migration, validation, server side, server-side, crud, webhook, authentication, auth flow, jwt, session handling, rate limit, caching, sql, postgres, supabase, prisma, orm
 metadata:
   origin: ningx
   layer: craft

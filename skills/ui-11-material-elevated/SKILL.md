@@ -1,6 +1,6 @@
 ---
 name: ui-11-material-elevated
-description: Build Material Design elevated-2D UI where a fixed elevation scale communicates hierarchy and state. Use for cross-platform apps, dashboards, enterprise tools, and any page where the reference standard is google.com and a systematic component language is worth more than brand expression. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - material design, material ui, material 3, material you, material-style, elevated cards, elevated 2d, elevation scale, google design, m3 design
+description: Build Material Design elevated-2D UI where a fixed elevation scale communicates hierarchy and state. Use for cross-platform apps, dashboards, enterprise tools, and any page where the reference standard is google.com and a systematic component language is worth more than brand expression. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - material design, material ui, material 3, material you, material-style, elevated cards, elevated 2d, elevation scale, google design, m3 design, material, m3, elevation, google material, android style, ripple effect, fab, floating action button, card elevation, shadow depth
 metadata:
   origin: ningx
   ui-type: 11

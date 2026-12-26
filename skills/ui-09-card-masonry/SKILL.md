@@ -1,6 +1,6 @@
 ---
 name: ui-09-card-masonry
-description: Build card-based and masonry UI where content tiles of variable height pack into balanced columns. Use for image feeds, inspiration boards, marketplaces, portfolios, and any page where the reference standard is pinterest.com and a uniform grid would flatten the content. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - masonry, masonry grid, masonry layout, card masonry, card grid, card-based, card based, pinterest style, pinterest-like, image feed, inspiration board
+description: Build card-based and masonry UI where content tiles of variable height pack into balanced columns. Use for image feeds, inspiration boards, marketplaces, portfolios, and any page where the reference standard is pinterest.com and a uniform grid would flatten the content. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - masonry, masonry grid, masonry layout, card masonry, card grid, card-based, card based, pinterest style, pinterest-like, image feed, inspiration board, masonry feed, cards layout, card feed, pinterest, image grid, gallery grid, moodboard, mood board, photo grid, gallery wall
 metadata:
   origin: ningx
   ui-type: 9

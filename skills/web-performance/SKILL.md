@@ -1,6 +1,6 @@
 ---
 name: web-performance
-description: Meet Core Web Vitals and keep a page fast — LCP, CLS, INP budgets, image and font strategy, code splitting, render-blocking elimination, and the measurement commands that prove it. Use when a page feels slow, before shipping a new route, or when a Lighthouse score is under 90. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - web performance, performance, core web vitals, web vitals, lcp, cls, inp, lighthouse, page speed, pagespeed, site speed, loading speed, slow page, slow website, bundle size, render blocking, font loading
+description: Meet Core Web Vitals and keep a page fast — LCP, CLS, INP budgets, image and font strategy, code splitting, render-blocking elimination, and the measurement commands that prove it. Use when a page feels slow, before shipping a new route, or when a Lighthouse score is under 90. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords, their plurals, or derivative forms (case-insensitive) - web performance, performance, core web vitals, web vitals, lcp, cls, inp, lighthouse, page speed, pagespeed, site speed, loading speed, slow page, slow website, bundle size, render blocking, font loading, cwv, tbt, ttfb, slow site, optimize website, optimise website, speed up website, page load, page speed score, seo performance, js bundle, image optimization
 metadata:
   origin: ningx
   layer: craft

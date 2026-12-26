@@ -1,6 +1,6 @@
 ---
 name: accessibility-wcag
-description: Audit and fix a page against WCAG 2.2 AA — contrast, keyboard, focus, semantics, forms, motion, and the four criteria most often missed. Use on every build before shipping, and whenever a component involves interaction, motion, or color.
+description: Audit and fix a page against WCAG 2.2 AA — contrast, keyboard, focus, semantics, forms, motion, and the four criteria most often missed. Use on every build before shipping, and whenever a component involves interaction, motion, or color. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - accessibility, a11y, wcag, wcag 2.2, screen reader, screen readers, keyboard navigation, keyboard accessible, focus visible, focus-visible, aria, alt text, contrast ratio, color contrast, accessible design
 metadata:
   origin: ningx
   layer: craft

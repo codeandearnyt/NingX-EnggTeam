@@ -1,6 +1,6 @@
 ---
 name: ui-20-parallax
-description: Build parallax scrolling UI where stacked layers move at different rates to create depth. Use for game marketing, story-driven product pages, immersive brand sites, and any page where the reference standard is firewatchgame.com and flat scrolling would waste the art direction.
+description: Build parallax scrolling UI where stacked layers move at different rates to create depth. Use for game marketing, story-driven product pages, immersive brand sites, and any page where the reference standard is firewatchgame.com and flat scrolling would waste the art direction. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - parallax, parallax scrolling, parallax website, parallax scroll, parallax ui, scroll parallax, layered scroll, depth scroll, firewatch style
 metadata:
   origin: ningx
   ui-type: 20

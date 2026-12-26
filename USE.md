@@ -16,7 +16,7 @@ A complete usage manual. Follow it top to bottom the first time; after that, jum
 5. [The 24 UI types and when to use each](#5-the-24-ui-types-and-when-to-use-each)
 6. [The seven commands](#6-the-seven-commands)
 7. [The twelve roles](#7-the-twelve-roles)
-8. [The eight rule files](#8-the-eight-rule-files)
+8. [The nine rule files](#8-the-nine-rule-files)
 9. [The guard — what it blocks](#9-the-guard--what-it-blocks)
 10. [Worked examples](#10-worked-examples)
 11. [Troubleshooting](#11-troubleshooting)
@@ -35,10 +35,13 @@ This repo fixes it at three layers:
 | Layer | What it is | When it acts |
 |---|---|---|
 | **Rules** (`rules/*.md`) | Always-loaded behavioural constraints | Before any code exists |
+| **Triggers** (keyword map + `hooks/keyword-trigger.py`) | Keyword → skill routing; a keyword in the prompt loads the matching `SKILL.md` | The moment the prompt lands |
 | **Skills** (`skills/*/SKILL.md`) | On-demand deep knowledge, with a runnable scaffold and a self-check | While the work is happening |
 | **Guard** (`hooks/ui-guard.py`) | A `PreToolUse` hook that exits `2` and blocks the write | At the moment the file is written |
 
 Plus **12 agent roles** that own specific decisions and **7 commands** that run the workflows.
+
+**Keyword triggers.** You do not have to name the skill. Every `SKILL.md` description ends with its trigger keywords, and `rules/keyword-triggers.md` maps them to skill paths. Say "make a website for me in glassmorphism UI" and the run loads `skills/ui-14-glassmorphism/SKILL.md` plus the web baseline (`responsive-layout`, `accessibility-wcag`, `web-performance`, `anti-slop-review`). Say "build in 60fps" and it loads `skills/sixty-fps-web-motion/SKILL.md`. Claude Code injects the matching paths automatically through `hooks/keyword-trigger.py`; every other harness reads the same map from `AGENTS.md` §6.6. Full list: [`references/keyword-triggers.md`](references/keyword-triggers.md).
 
 **The core idea:** every page must declare which of 24 named UI types it is, and which reference site defines the standard. That single declaration kills the default look, because the model can no longer produce "a page" — it has to produce *a Swiss grid* or *a bento grid* or *an editorial layout*.
 
@@ -141,7 +144,7 @@ Add the instruction paths to `opencode.jsonc`:
 }
 ```
 
-Loading all eight rules is optional. Three or four covers most work; the rest get pulled in by the skills when needed.
+Loading all rules is optional. Three or four covers most work; the rest get pulled in by the skills when needed. Keep `rules/keyword-triggers.md` loaded — it is what turns a prompt's words into the right skill path.
 
 ### 3.3 Cursor
 
@@ -401,7 +404,7 @@ The roles are written as mandates with a definition-of-done, so they work as pro
 
 ---
 
-## 8. The eight rule files
+## 8. The nine rule files
 
 These load every session. They are the floor.
 
@@ -414,7 +417,21 @@ These load every session. They are the floor.
 | `rules/accessibility.md` | WCAG 2.2 AA — contrast, focus, semantics, forms, motion, target size |
 | `rules/performance.md` | Core Web Vitals budgets and the rules that keep a page inside them |
 | `rules/security.md` | Injection, XSS, authorization, redirects, uploads, secrets, dependencies |
+| `rules/keyword-triggers.md` | Keyword → skill routing. A keyword in the prompt loads the matching `SKILL.md` before the first line of code |
 | `rules/README.md` | The precedence order and the hard-fail set |
+
+### Keyword triggers in practice
+
+| Prompt contains | Loads |
+|---|---|
+| `website`, `web app`, `landing page`, `ui`, `frontend`, `dashboard` | Baseline: `responsive-layout`, `accessibility-wcag`, `web-performance`, `anti-slop-review` |
+| `glassmorphism`, `glass card`, `frosted glass`, `backdrop blur` | `skills/ui-14-glassmorphism/SKILL.md` |
+| `bento`, `bento grid` | `skills/ui-10-bento-grid/SKILL.md` |
+| `webgl`, `shader`, `glsl` | `skills/ui-23-webgl-shader/SKILL.md` |
+| `60fps`, `60 fps`, `build in 60fps` | `skills/sixty-fps-web-motion/SKILL.md` (then run `skills/sixty-fps-web-motion/scripts/audit_60fps.py`) |
+| `accessibility`, `wcag`, `a11y` | `skills/accessibility-wcag/SKILL.md` |
+
+Every match loads in the same turn. Multiple matches load multiple skills; the two-UI-type-per-page budget still holds. Claude Code automatically injects the matched paths via `hooks/keyword-trigger.py`; other harnesses follow the map from `AGENTS.md` §6.6. Full map: [`references/keyword-triggers.md`](references/keyword-triggers.md).
 
 ### Precedence when two things conflict
 
@@ -676,11 +693,11 @@ The guard
 The files
   AGENTS.md       the constitution
   DESIGN-LAW.md   the 24 types
-  rules/          8 always-loaded files
-  skills/         24 UI types + 7 craft skills
+  rules/          9 always-loaded files
+  skills/         24 UI types + 8 craft skills
   agents/         12 roles
   commands/       7 workflows
-  hooks/          the guard
+  hooks/          the guard + session brief + keyword trigger
 ```
 
 ---

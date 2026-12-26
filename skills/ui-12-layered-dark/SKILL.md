@@ -1,6 +1,6 @@
 ---
 name: ui-12-layered-dark
-description: Build layered dark mode UI where depth comes from value steps and borders rather than shadows. Use for developer tools, dashboards, SaaS consoles, and any page where the reference standard is vercel.com and dark is the base state rather than an inverted afterthought.
+description: Build layered dark mode UI where depth comes from value steps and borders rather than shadows. Use for developer tools, dashboards, SaaS consoles, and any page where the reference standard is vercel.com and dark is the base state rather than an inverted afterthought. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - layered dark, dark mode, dark ui, dark theme, dark website, dark dashboard, dark landing, dark saas, dark console, vercel style
 metadata:
   origin: ningx
   ui-type: 12

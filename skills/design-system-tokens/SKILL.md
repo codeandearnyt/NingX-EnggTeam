@@ -1,6 +1,6 @@
 ---
 name: design-system-tokens
-description: Define and consume a three-layer design token system (primitive → semantic → component) in CSS custom properties, with naming rules, dark-mode strategy, and a migration path. Use before writing component styles in any project that will grow past one page.
+description: Define and consume a three-layer design token system (primitive → semantic → component) in CSS custom properties, with naming rules, dark-mode strategy, and a migration path. Use before writing component styles in any project that will grow past one page. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - design tokens, design token, token system, token layer, semantic tokens, css variables, css custom properties, color tokens, spacing scale, theme tokens, design system, dark mode tokens
 metadata:
   origin: ningx
   layer: craft

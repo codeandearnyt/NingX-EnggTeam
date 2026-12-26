@@ -197,6 +197,17 @@ Assume when the brief is buildable. Ask only when two readings produce different
 
 When you assume, state it in one line and continue. Do not stop to confirm.
 
+### 6.6 Keyword triggers — the prompt decides the load
+
+Every skill in `skills/` carries trigger keywords in its `description` frontmatter, and `rules/keyword-triggers.md` maps those keywords to skill paths. Before the first line of code, scan the user's prompt against that map.
+
+- **A keyword match is a mandatory load.** The prompt contains a keyword → load that `SKILL.md` in the same turn. Not optional, not deferred, not "a related skill".
+- **Web words load the baseline.** `website`, `web app`, `landing page`, `web page`, `frontend`, `ui`, `ux`, `dashboard`, `portfolio`, `pricing page`, `hero section`, `build a site` → load `responsive-layout`, `accessibility-wcag`, `web-performance`, `anti-slop-review`, and the page still names a UI type.
+- **A style keyword loads that exact UI type.** `glassmorphism` → `ui-14-glassmorphism`. `bento` → `ui-10-bento-grid`. `neumorphism` → `ui-15-neumorphism`. `webgl` or `shader` → `ui-23-webgl-shader`. The full table is in `rules/keyword-triggers.md`; the machine source is `references/keyword-triggers.json`.
+- **`60fps`, `60 fps`, `60-fps`, `build in 60fps`** → load `skills/sixty-fps-web-motion/SKILL.md` immediately. It is the only skill with an enforced auditor: before reporting done, run `python3 skills/sixty-fps-web-motion/scripts/audit_60fps.py <target>` and fix every `ERROR`.
+- **Multiple matches load multiple skills.** The two-UI-type-per-page budget still holds; three style keywords mean pick the two the brief needs and name them.
+- **Claude Code automates this.** `hooks/keyword-trigger.py` runs on `UserPromptSubmit` and injects the matched `SKILL.md` paths into context. The rule exists so every other harness behaves the same way from `AGENTS.md` alone.
+
 ---
 
 ## 7. Enforcement
@@ -205,7 +216,7 @@ This repository does not trust the model to remember. It uses three layers.
 
 **Layer 1 — Rules.** `rules/*.md` are always-loaded constraints. They are short and they are absolute.
 
-**Layer 2 — Skills.** `skills/*/SKILL.md` are loaded on demand and carry the craft. Each one ends with a self-check the agent must run before reporting.
+**Layer 2 — Skills.** `skills/*/SKILL.md` are loaded on demand — and by mandatory keyword trigger (§6.6) — and carry the craft. Each one ends with a self-check the agent must run before reporting.
 
 **Layer 3 — Hooks.** `hooks/ui-guard.py` runs on file write and blocks on hard violations: hex literals in components, `transition: all`, missing alt, `outline: none`, banned phrases, more than three typefaces, more than two UI types per page.
 

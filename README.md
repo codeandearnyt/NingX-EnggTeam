@@ -6,7 +6,7 @@
 
 <br />
 
-[![Version](https://img.shields.io/badge/version-1.0.2-2b7fd4?style=for-the-badge&labelColor=06111c)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-2b7fd4?style=for-the-badge&labelColor=06111c)](CHANGELOG.md)
 [![Agents](https://img.shields.io/badge/agents-12-5aa7e9?style=for-the-badge&labelColor=06111c)](agents)
 [![UI types](https://img.shields.io/badge/ui%20types-24-a9d8f8?style=for-the-badge&labelColor=06111c)](skills)
 [![Platforms](https://img.shields.io/badge/win%20·%20macos%20·%20linux-1c66b8?style=for-the-badge&labelColor=06111c)](desktop)
@@ -36,7 +36,7 @@
 
 ### A senior web engineering team for AI coding harnesses
 
-Twelve roles. Twenty-four named UI types, each with a reference site and a loadable skill. Seven craft skills. Eight always-loaded rule files. One write-time guard that blocks the mechanical violations before they land on disk.
+Twelve roles. Twenty-four named UI types, each with a reference site and a loadable skill. Eight craft skills, including locked 60 FPS web motion. Nine always-loaded rule files. Keyword triggers that load the right skill from the prompt's own words. One write-time guard that blocks the mechanical violations before they land on disk.
 
 The point is not to describe good web work. **The point is to make a model produce it, and to fail the build when it doesn't.**
 
@@ -111,6 +111,7 @@ This repo fixes it at three layers:
 | Layer | Mechanism | When it acts |
 |---|---|---|
 | **Rules** | `rules/*.md` loaded every session | Before any code is written |
+| **Triggers** | Keyword map in `rules/keyword-triggers.md` + `hooks/keyword-trigger.py` on `UserPromptSubmit` | The moment the prompt lands |
 | **Skills** | `skills/*/SKILL.md` loaded on demand, with self-check blocks | While the work is happening |
 | **Guard** | `hooks/ui-guard.py` on `PreToolUse` | At the moment of the write |
 
@@ -136,7 +137,7 @@ Here is the same request run twice.
 ```
 AGENTS.md                 the constitution — every skill and agent inherits it
 DESIGN-LAW.md             the 24-type catalog with reference sites and mixing rules
-VERSION                   1.0.2
+VERSION                   1.1.0
 
 agents/                   12 senior roles
   web-architect             routes, rendering strategy, UI type per page
@@ -152,7 +153,7 @@ agents/                   12 senior roles
   code-reviewer             correctness, security, data integrity, craft
   seo-engineer              semantics, metadata, structured data, crawlability
 
-skills/                   24 UI types + 7 craft skills
+skills/                   24 UI types + 8 craft skills
   ui-01-terminal-cli        ycombinator.com
   ui-02-wireframe           balsamiq.com
   ui-03-brutalist-html      berkshirehathaway.com
@@ -185,8 +186,10 @@ skills/                   24 UI types + 7 craft skills
   frontend-architecture     folder boundaries, state placement, four list states
   backend-architecture      validation, authorization, errors, pagination, migrations
   anti-slop-review          the 24-check audit with a PASS/FAIL verdict
+  sixty-fps-web-motion      locked 60 FPS (50 floor, 120Hz ready), compositor-only motion,
+                            bidirectional IntersectionObserver engine, static FPS auditor
 
-rules/                    8 always-loaded files
+rules/                    9 always-loaded files
   design-quality.md        the visual bar
   anti-slop.md             the banned patterns list
   frontend-craft.md        components, state, data fetching
@@ -194,12 +197,14 @@ rules/                    8 always-loaded files
   accessibility.md         contrast, focus, semantics, motion, target size
   performance.md           budgets and the rules that keep a page inside them
   security.md              injection, XSS, secrets, redirects, uploads
+  keyword-triggers.md      keyword → skill routing, mandatory load on match
   README.md                the precedence order and the hard-fail set
 
 hooks/
-  hooks.json               PreToolUse + SessionStart wiring
+  hooks.json               PreToolUse + SessionStart + UserPromptSubmit wiring
   ui-guard.py              blocks the mechanical violations, exit 2
-  session-brief.py         prints the roster and the type index at session start
+  session-brief.py         prints the roster, the type index and the keyword map at session start
+  keyword-trigger.py       injects matching SKILL.md paths when the prompt names a keyword
 
 commands/                 7 workflows
   /build-page              type → direction block → build → audit → numbers
@@ -212,6 +217,8 @@ commands/                 7 workflows
 
 references/
   ui-types.md              the 24-type index with signatures and mixing rules
+  keyword-triggers.md      keyword → skill map, examples, per-harness wiring
+  keyword-triggers.json    machine source read by the hooks
   checklists.md            copy-paste gates for every stage
 
 docs/
@@ -258,7 +265,7 @@ Everything loads: agents, skills, rules, commands, hooks.
 
 Codex, OpenCode, Cursor, Copilot, Windsurf, Antigravity, Qoder, or any harness that accepts a system prompt — see [`docs/install.md`](docs/install.md) and [`docs/harnesses.md`](docs/harnesses.md).
 
-The short version: paste `AGENTS.md` into the system prompt, and paste `skills/ui-NN-*/SKILL.md` when a page needs a specific type.
+The short version: paste `AGENTS.md` and `rules/keyword-triggers.md` into the system prompt, and paste `skills/ui-NN-*/SKILL.md` when a page needs a specific type — or when its keyword appears in the prompt.
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/codeandearnyt/NingX-EnggTeam/main/assets/readme/divider.svg" alt="" width="100%" />
@@ -284,6 +291,25 @@ npm start
 Build the installers with `npm run dist:win`, `dist:mac`, or `dist:linux`. CI builds all three on a tag push.
 
 **[Download the installer →](https://github.com/codeandearnyt/NingX-EnggTeam/releases/latest)** — `.exe`, `.dmg` (Intel + Apple Silicon), `.AppImage`, `.deb`.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/codeandearnyt/NingX-EnggTeam/main/assets/readme/divider.svg" alt="" width="100%" />
+</div>
+
+## Keyword triggers
+
+The prompt names the skill. Every `SKILL.md` description ends with its trigger keywords, and `rules/keyword-triggers.md` carries the keyword → path map in every session.
+
+```
+make a website for me in glassmorphism UI
+  → skills/ui-14-glassmorphism/SKILL.md   (matched: glassmorphism, glassmorphism ui, glass ui)
+  → baseline: responsive-layout, accessibility-wcag, web-performance, anti-slop-review
+
+build in 60fps
+  → skills/sixty-fps-web-motion/SKILL.md  (mandatory; run the bundled 60 FPS auditor before done)
+```
+
+Claude Code runs `hooks/keyword-trigger.py` on every prompt and injects the matched paths automatically. Every other harness reads the same map from `AGENTS.md` + `rules/keyword-triggers.md`. Full map: [`references/keyword-triggers.md`](references/keyword-triggers.md).
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/codeandearnyt/NingX-EnggTeam/main/assets/readme/divider.svg" alt="" width="100%" />

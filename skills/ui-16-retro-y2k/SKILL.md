@@ -1,6 +1,6 @@
 ---
 name: ui-16-retro-y2k
-description: Build retro Y2K glossy and chrome UI with hard gradient stops, bevels, pixel type, and late-90s optimism. Use for music and game products, nostalgic brands, event sites, and any page where the reference standard is poolsuite.net and modern softness would kill the joke.
+description: Build retro Y2K glossy and chrome UI with hard gradient stops, bevels, pixel type, and late-90s optimism. Use for music and game products, nostalgic brands, event sites, and any page where the reference standard is poolsuite.net and modern softness would kill the joke. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - retro y2k, y2k, y2k aesthetic, y2k ui, glossy chrome, chrome text, pixel type, 90s web, 90s website, 2000s website, poolsuite style, retro ui, retro website, glossy ui, retro
 metadata:
   origin: ningx
   ui-type: 16

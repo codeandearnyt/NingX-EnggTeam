@@ -4,15 +4,15 @@
     "name": "Nitin Sharma"
   },
   "metadata": {
-    "description": "NingX-EnggTeam — a senior web engineering team for AI coding harnesses. 12 roles, 24 named UI types with reference sites, 7 craft skills, 8 rule files, and a write-time guard. Made by Nitin Sharma.",
-    "version": "1.0.2"
+    "description": "NingX-EnggTeam - a senior web engineering team for AI coding harnesses. 12 roles, 24 named UI types with reference sites, 8 craft skills, 9 rule files, keyword triggers that load the right skill from the prompt, and a write-time guard. Made by Nitin Sharma.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "ningx-enggteam",
       "source": "./",
-      "description": "NingX-EnggTeam — web dev, backend, frontend, and UI/UX roles that build to the standard of 24 named reference sites. Every page names its UI type; every build passes the anti-slop gate before it ships. Made by Nitin Sharma.",
-      "version": "1.0.2",
+      "description": "NingX-EnggTeam - web dev, backend, frontend, and UI/UX roles that build to the standard of 24 named reference sites. 60 FPS web motion, keyword-triggered skills, every page names its UI type, and every build passes the anti-slop gate before it ships. Made by Nitin Sharma.",
+      "version": "1.1.0",
       "author": {
         "name": "Nitin Sharma"
       },
@@ -25,11 +25,13 @@
         "design-system",
         "accessibility",
         "performance",
+        "60fps",
+        "animation",
         "anti-slop",
         "ningx"
       ],
       "category": "engineering"
     }
   ],
-  "version": "1.0.2"
+  "version": "1.1.0"
 }

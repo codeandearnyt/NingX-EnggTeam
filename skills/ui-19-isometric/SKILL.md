@@ -1,6 +1,6 @@
 ---
 name: ui-19-isometric
-description: Build isometric UI using a fixed faux-3D projection where a 2D plane is rotated to a constant angle. Use for system diagrams, architecture explainers, product maps, game-adjacent interfaces, and any page where the reference standard is icograms.com and real 3D would be overkill.
+description: Build isometric UI using a fixed faux-3D projection where a 2D plane is rotated to a constant angle. Use for system diagrams, architecture explainers, product maps, game-adjacent interfaces, and any page where the reference standard is icograms.com and real 3D would be overkill. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - isometric, isometric ui, isometric website, isometric illustration, isometric design, isometric landing, 2.5d, faux 3d, iso grid
 metadata:
   origin: ningx
   ui-type: 19

@@ -1,6 +1,6 @@
 ---
 name: responsive-layout
-description: Build layouts that hold at every width — intrinsic sizing, container queries, fluid type and space with clamp(), and the breakpoint strategy that avoids device-specific hacks. Use whenever a layout involves columns, cards, sidebars, or any element that must survive from 320px to 2560px.
+description: Build layouts that hold at every width — intrinsic sizing, container queries, fluid type and space with clamp(), and the breakpoint strategy that avoids device-specific hacks. Use whenever a layout involves columns, cards, sidebars, or any element that must survive from 320px to 2560px. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - responsive, responsive design, responsive layout, mobile layout, mobile friendly, mobile responsive, fits on mobile, breakpoints, container queries, container query, clamp(), fluid typography, adaptive layout, media queries
 metadata:
   origin: ningx
   layer: craft

@@ -1,6 +1,6 @@
 ---
 name: backend-architecture
-description: Design a backend that holds — layering, request validation at the boundary, authorization placement, error contracts, pagination, migrations, and secrets. Use when adding an endpoint, designing a schema, or reviewing a service before it takes real traffic.
+description: Design a backend that holds — layering, request validation at the boundary, authorization placement, error contracts, pagination, migrations, and secrets. Use when adding an endpoint, designing a schema, or reviewing a service before it takes real traffic. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - backend, back-end, backend architecture, api design, rest api, endpoint, endpoints, database schema, migrations, pagination, authorization, request validation, server architecture, api auth, backend api
 metadata:
   origin: ningx
   layer: craft

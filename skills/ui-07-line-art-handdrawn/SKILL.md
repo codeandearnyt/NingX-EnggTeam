@@ -1,6 +1,6 @@
 ---
 name: ui-07-line-art-handdrawn
-description: Build line-art and hand-drawn UI where illustration is integrated into the layout rather than placed beside it. Use for product explainers, knowledge tools, education, and any page where the reference standard is notion.so and warmth should come from drawing rather than color.
+description: Build line-art and hand-drawn UI where illustration is integrated into the layout rather than placed beside it. Use for product explainers, knowledge tools, education, and any page where the reference standard is notion.so and warmth should come from drawing rather than color. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - line art, line-art, lineart, hand drawn, hand-drawn, handdrawn, doodle, doodle ui, illustrated ui, illustration ui, sketch style, notion style, notion-like
 metadata:
   origin: ningx
   ui-type: 7

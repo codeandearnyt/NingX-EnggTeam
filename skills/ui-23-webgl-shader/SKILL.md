@@ -1,6 +1,6 @@
 ---
 name: ui-23-webgl-shader
-description: Build WebGL and shader-driven UI where a fragment shader renders the page surface itself — grain, distortion, fluid, displacement, raymarched forms. Use for studio sites, awards-bait portfolios, brand experiences, and any page where the reference standard is lusion.co and a CSS gradient is not enough.
+description: Build WebGL and shader-driven UI where a fragment shader renders the page surface itself — grain, distortion, fluid, displacement, raymarched forms. Use for studio sites, awards-bait portfolios, brand experiences, and any page where the reference standard is lusion.co and a CSS gradient is not enough. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - webgl, webgl shader, shader, shaders, fragment shader, glsl, raymarch, raymarching, displacement shader, fluid shader, grain shader, lusion style, creative webgl, shader website, shader background
 metadata:
   origin: ningx
   ui-type: 23

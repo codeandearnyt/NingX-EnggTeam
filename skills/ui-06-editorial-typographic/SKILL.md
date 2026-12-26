@@ -1,6 +1,6 @@
 ---
 name: ui-06-editorial-typographic
-description: Build editorial and typographic UI where the page reads like a publication and type does the work of layout. Use for news, magazines, long-form content hubs, research publications, and any page where the reference standard is bloomberg.com and the headline is the product.
+description: Build editorial and typographic UI where the page reads like a publication and type does the work of layout. Use for news, magazines, long-form content hubs, research publications, and any page where the reference standard is bloomberg.com and the headline is the product. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - editorial, editorial ui, editorial design, editorial website, typographic, typographic ui, magazine, magazine layout, newspaper layout, long-form, longform, news site, publication, bloomberg style
 metadata:
   origin: ningx
   ui-type: 6

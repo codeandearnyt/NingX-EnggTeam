@@ -1,6 +1,6 @@
 ---
 name: ui-21-scrollytelling-kinetic
-description: Build scrollytelling and kinetic UI where scroll position drives a narrative timeline. Use for data journalism, product explainers, case studies, and any page where the reference standard is pudding.cool and a static chart would undersell the story.
+description: Build scrollytelling and kinetic UI where scroll position drives a narrative timeline. Use for data journalism, product explainers, case studies, and any page where the reference standard is pudding.cool and a static chart would undersell the story. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - scrollytelling, scroll storytelling, scrolly, kinetic typography, kinetic text, kinetic type, scroll narrative, scroll-driven story, scroll driven story, pudding style, data story
 metadata:
   origin: ningx
   ui-type: 21

@@ -1,6 +1,6 @@
 ---
 name: ui-14-glassmorphism
-description: Build glassmorphism UI with translucent panels, backdrop blur, and light edge treatment floating over a background worth blurring. Use for OS-like interfaces, media players, overlays, and any page where the reference standard is apple.com and depth must come from transparency rather than shadow.
+description: Build glassmorphism UI with translucent panels, backdrop blur, and light edge treatment floating over a background worth blurring. Use for OS-like interfaces, media players, overlays, and any page where the reference standard is apple.com and depth must come from transparency rather than shadow. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - glassmorphism, glassmorphic, glassmorphism ui, glassmorphism website, glass morphism, glass ui, glass-ui, glass card, glass cards, glass panel, glass effect, frosted glass, frosted glass ui, backdrop blur, translucent ui, liquid glass, apple glass
 metadata:
   origin: ningx
   ui-type: 14

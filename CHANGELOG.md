@@ -6,6 +6,37 @@ All notable changes to NingX-EnggTeam. Format follows [Keep a Changelog](https:/
 
 ---
 
+## [1.1.0] — 2026-12-26
+
+### Added
+
+- **`skills/sixty-fps-web-motion/`** — locked 60 FPS web motion and performance skill. Compositor-only motion (`transform` + `opacity`), bidirectional `IntersectionObserver` scroll engine, no layout thrashing, backdrop-filter discipline, kinetic typography, `prefers-reduced-motion` path. Ships `assets/motion-engine.css`, `assets/motion-engine.js`, four reference docs, five IDE adapter files, and `scripts/audit_60fps.py` — a static FPS auditor that flags layout transitions, scrolling backdrop blur, non-passive scroll listeners, and global `will-change`.
+  - Trigger: `60fps`, `60 fps`, `60-fps`, `build in 60fps`, plus jank / layout-thrashing / animation-performance keywords. Mandatory — load, build to it, run the auditor before done.
+- **Keyword triggers for every skill.** Every `skills/*/SKILL.md` description now ends with `MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - <keywords>`, covering all 24 UI types and all 8 craft skills.
+  - `references/keyword-triggers.json` — machine-readable keyword → skill map (baseline web words + 32 skills).
+  - `references/keyword-triggers.md` — human map, matching rules, worked examples, per-harness wiring.
+  - `rules/keyword-triggers.md` — always-loaded rule. A keyword match is a mandatory load before the first line of code.
+  - `hooks/keyword-trigger.py` — `UserPromptSubmit` hook. Reads the prompt, matches keywords, injects the exact `SKILL.md` paths. Never blocks a session; always exits 0.
+  - `hooks/session-brief.py` — now prints the keyword map at session start alongside the roster and the type index.
+  - `hooks/hooks.json` — `UserPromptSubmit` block added.
+  - `AGENTS.md` §6.6 — keyword trigger rule written into the constitution.
+
+### Changed
+
+- `README.md`, `USE.md`, `docs/install.md`, `docs/harnesses.md`, `rules/README.md` — counts updated (24 UI types + 8 craft skills, 9 always-loaded rule files) and keyword triggers documented.
+- `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` — version 1.1.0, descriptions and keywords updated.
+- `VERSION` — 1.1.0.
+
+### Verified
+
+- `python3 hooks/session-brief.py` prints the roster, the 24-type index, and the keyword map.
+- `echo '{"prompt":"make a website for me in glassmorphism UI"}' | python3 hooks/keyword-trigger.py` → `ui-14-glassmorphism` + web baseline.
+- `echo '{"prompt":"build me a 60fps landing page"}' | python3 hooks/keyword-trigger.py` → `sixty-fps-web-motion`.
+- Every `skills/*/SKILL.md` frontmatter parses as YAML and carries `MANDATORY KEYWORD TRIGGER`.
+- `python3 skills/sixty-fps-web-motion/scripts/audit_60fps.py` runs and reports violations on test fixtures.
+
+---
+
 ## [1.0.2] — 2026-11-27
 
 ### Added

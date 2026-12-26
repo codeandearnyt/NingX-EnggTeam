@@ -1,6 +1,6 @@
 ---
 name: anti-slop-review
-description: Review a built page or component against the AI-default failure modes and return a pass/fail with specific fixes. Catches gradient-hero sameness, three-card feature rows, generic copy, dead spacing, unearned radius, and the rest of the templated look. Use on every page before reporting it done.
+description: Review a built page or component against the AI-default failure modes and return a pass/fail with specific fixes. Catches gradient-hero sameness, three-card feature rows, generic copy, dead spacing, unearned radius, and the rest of the templated look. Use on every page before reporting it done. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - anti-slop, anti slop, slop, design review, ui audit, design audit, quality audit, generic ai design, ai slop, review the page, audit the page, audit page, critique the design
 metadata:
   origin: ningx
   layer: craft

@@ -1,6 +1,6 @@
 ---
 name: ui-08-neobrutalism
-description: Build neobrutalist UI with thick black borders, hard offset shadows, saturated flat fills, and unapologetic geometry. Use for indie products, creator tools, playful brands, and any page where the reference standard is gumroad.com and softness would read as dishonesty.
+description: Build neobrutalist UI with thick black borders, hard offset shadows, saturated flat fills, and unapologetic geometry. Use for indie products, creator tools, playful brands, and any page where the reference standard is gumroad.com and softness would read as dishonesty. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - neobrutalism, neobrutalist, neo-brutalism, neo brutalism, neo-brutalist, neubrutalism, hard shadow, hard shadows, offset shadow, offset shadows, thick borders, gumroad style, neobrutalism ui
 metadata:
   origin: ningx
   ui-type: 8

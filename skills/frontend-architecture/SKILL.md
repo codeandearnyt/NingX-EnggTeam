@@ -1,6 +1,6 @@
 ---
 name: frontend-architecture
-description: Structure a frontend codebase that scales — folder boundaries, component tiers, state placement, data fetching, error boundaries, and the file-naming rules that keep a team from stepping on each other. Use when starting a project, adding a feature area, or when a codebase has grown past the point where anyone can find anything.
+description: Structure a frontend codebase that scales — folder boundaries, component tiers, state placement, data fetching, error boundaries, and the file-naming rules that keep a team from stepping on each other. Use when starting a project, adding a feature area, or when a codebase has grown past the point where anyone can find anything. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - frontend architecture, front-end architecture, project structure, folder structure, file structure, app structure, state management, component architecture, code splitting, data fetching, frontend structure
 metadata:
   origin: ningx
   layer: craft

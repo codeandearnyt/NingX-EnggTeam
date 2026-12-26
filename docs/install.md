@@ -2,7 +2,7 @@
 
 **NingX-EnggTeam** · Made by Nitin Sharma
 
-NingX-EnggTeam is a plugin-shaped repo. It has no build step, no dependencies, and no network calls. It is markdown plus two Python scripts.
+NingX-EnggTeam is a plugin-shaped repo. It has no build step, no dependencies, and no network calls. It is markdown plus three Python scripts.
 
 ## What is in the box
 
@@ -15,12 +15,23 @@ NingX-EnggTeam/
     plugin.json          plugin manifest
     marketplace.json     marketplace entry
   agents/                12 senior roles
-  skills/                24 UI-type skills + 7 craft skills
-  rules/                 8 always-loaded rule files
-  hooks/                 hooks.json + ui-guard.py + session-brief.py
+  skills/                24 UI-type skills + 8 craft skills (incl. sixty-fps-web-motion)
+  rules/                 9 always-loaded rule files (incl. keyword-triggers.md)
+  hooks/                 hooks.json + ui-guard.py + session-brief.py + keyword-trigger.py
   commands/              7 workflows
-  references/            ui-types index, checklists
+  references/            ui-types index, keyword-triggers map, checklists
   docs/                  this folder
+```
+
+## Keyword triggers
+
+Every skill carries its trigger keywords in its `description` frontmatter, and `rules/keyword-triggers.md` maps keywords to skill paths. On Claude Code, `hooks/keyword-trigger.py` runs on `UserPromptSubmit` and injects the matched `SKILL.md` paths into context. On other harnesses, the agent follows the map from `AGENTS.md` §6.6 and `rules/keyword-triggers.md`.
+
+Test it by hand:
+
+```bash
+echo '{"prompt":"make a website for me in glassmorphism UI"}' | python3 /path/to/NingX-EnggTeam/hooks/keyword-trigger.py
+echo '{"prompt":"build me a 60fps landing page"}' | python3 /path/to/NingX-EnggTeam/hooks/keyword-trigger.py
 ```
 
 ## Claude Code
@@ -41,7 +52,7 @@ Verify:
 
 ```bash
 claude plugin list
-# ningx-enggteam 1.0.0  enabled
+# ningx-enggteam 1.1.0  enabled
 ```
 
 Then in a session:
@@ -112,7 +123,7 @@ Paste `AGENTS.md` into the system prompt. When a page needs a specific type, pas
 
 ## The hooks
 
-`hooks/ui-guard.py` is a `PreToolUse` gate. It works with Claude Code out of the box via `hooks/hooks.json`.
+`hooks/ui-guard.py` is a `PreToolUse` gate, `hooks/session-brief.py` prints the roster, the type index and the keyword map on `SessionStart`, and `hooks/keyword-trigger.py` injects matched skill paths on `UserPromptSubmit`. All three work with Claude Code out of the box via `hooks/hooks.json`.
 
 For any other harness, run it yourself in a pre-commit hook:
 

@@ -1,6 +1,6 @@
 ---
 name: ui-24-spatial-webxr
-description: Build full 3D interactive and spatial WebXR experiences where content lives in a navigable scene and works with or without a headset. Use for product worlds, immersive portfolios, configurators, and any page where the reference standard is bruno-simon.com and a flat page would be the wrong medium entirely.
+description: Build full 3D interactive and spatial WebXR experiences where content lives in a navigable scene and works with or without a headset. Use for product worlds, immersive portfolios, configurators, and any page where the reference standard is bruno-simon.com and a flat page would be the wrong medium entirely. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - webxr, web xr, spatial web, spatial ui, 3d interactive, full 3d, navigable scene, vr website, vr experience, ar experience, bruno simon style, immersive 3d website
 metadata:
   origin: ningx
   ui-type: 24

@@ -13,6 +13,7 @@ Always-loaded behavioural rules. These are the floor the skills and agents build
 | `accessibility.md` | WCAG 2.2 AA — contrast, focus, semantics, forms, motion, target size, keyboard pass |
 | `performance.md` | Core Web Vitals budgets and the rules that keep a page inside them |
 | `security.md` | Injection, XSS, authorization, redirects, uploads, secrets, dependencies |
+| `keyword-triggers.md` | Keyword → skill routing. A keyword in the prompt loads the matching `SKILL.md` before the first line of code |
 
 ## How these load
 
@@ -56,3 +57,7 @@ These are enforced mechanically by `hooks/ui-guard.py` on write:
 | Hardcoded secret pattern | security R6 |
 
 Everything else is caught by review: `anti-slop-review`, `qa-lead`, `accessibility-lead`, `performance-engineer`.
+
+## Keyword triggers
+
+`keyword-triggers.md` is always loaded. A prompt containing `glassmorphism` loads `skills/ui-14-glassmorphism/SKILL.md`; `60fps` loads `skills/sixty-fps-web-motion/SKILL.md`; `website` loads the baseline craft skills. Full map: `references/keyword-triggers.md`, machine source `references/keyword-triggers.json`.

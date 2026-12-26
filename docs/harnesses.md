@@ -72,7 +72,7 @@ Build the landing page to that standard.
 }
 ```
 
-Load all eight rules only if you want the full weight. Three or four is usually enough; the rest are pulled on demand by the skills.
+Load all rules only if you want the full weight. Three or four is usually enough; the rest are pulled on demand by the skills and the keyword map in `rules/keyword-triggers.md`.
 
 ## Cursor
 

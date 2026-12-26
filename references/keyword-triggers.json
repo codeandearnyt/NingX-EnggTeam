@@ -1,0 +1,251 @@
+{
+  "version": "1.0.0",
+  "description": "NingX-EnggTeam keyword trigger map. Canonical machine source for hooks/keyword-trigger.py, hooks/session-brief.py, rules/keyword-triggers.md and every SKILL.md description. Made by Nitin Sharma.",
+  "baseline": {
+    "id": "web-baseline",
+    "label": "Web build baseline",
+    "keywords": [
+      "website",
+      "websites",
+      "web site",
+      "web sites",
+      "web app",
+      "web apps",
+      "webapp",
+      "webapps",
+      "landing page",
+      "landing pages",
+      "web page",
+      "web pages",
+      "webpage",
+      "webpages",
+      "frontend",
+      "front-end",
+      "front end",
+      "ui",
+      "ux",
+      "dashboard",
+      "dashboards",
+      "portfolio",
+      "portfolios",
+      "pricing page",
+      "web design",
+      "webdesign",
+      "marketing site",
+      "product page",
+      "saas page",
+      "homepage",
+      "home pages",
+      "hero section",
+      "make a website",
+      "make me a website",
+      "build a website",
+      "build me a website",
+      "build a site",
+      "make a site",
+      "web ui",
+      "web interface"
+    ],
+    "skills": [
+      "skills/responsive-layout/SKILL.md",
+      "skills/accessibility-wcag/SKILL.md",
+      "skills/web-performance/SKILL.md",
+      "skills/anti-slop-review/SKILL.md"
+    ],
+    "note": "Any web or UI build. Name a UI type from DESIGN-LAW.md before the first line of code; if no ui-* keyword matched, run /pick-ui-type."
+  },
+  "skills": [
+    {
+      "name": "ui-01-terminal-cli",
+      "path": "skills/ui-01-terminal-cli/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["terminal ui", "terminal style", "terminal-cli", "cli ui", "cli style", "text-only", "text only", "ycombinator", "hacker news style", "news list", "changelog page", "docs index", "monospace list", "raw html list"]
+    },
+    {
+      "name": "ui-02-wireframe",
+      "path": "skills/ui-02-wireframe/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["wireframe", "wireframes", "low-fidelity", "low fidelity", "lo-fi", "lofi", "ux spec", "ia proposal", "stakeholder mockup", "wireframe ui", "wireframe website"]
+    },
+    {
+      "name": "ui-03-brutalist-html",
+      "path": "skills/ui-03-brutalist-html/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["brutalist html", "brutalist website", "brutalist web", "brutalist", "browser defaults", "browser default", "zero css", "unstyled html", "plain html", "html only", "berkshire hathaway style"]
+    },
+    {
+      "name": "ui-04-pure-flat",
+      "path": "skills/ui-04-pure-flat/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["pure flat", "flat design", "flat ui", "flat website", "no gradients", "no shadows", "flat colors", "mailchimp style", "flat color"]
+    },
+    {
+      "name": "ui-05-swiss-grid",
+      "path": "skills/ui-05-swiss-grid/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["swiss grid", "swiss-grid", "swiss style", "swiss design", "swiss", "minimalist", "minimalist ui", "minimal ui", "minimal website", "aesop style"]
+    },
+    {
+      "name": "ui-06-editorial-typographic",
+      "path": "skills/ui-06-editorial-typographic/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["editorial", "editorial ui", "editorial design", "editorial website", "typographic", "typographic ui", "magazine", "magazine layout", "newspaper layout", "long-form", "longform", "news site", "publication", "bloomberg style"]
+    },
+    {
+      "name": "ui-07-line-art-handdrawn",
+      "path": "skills/ui-07-line-art-handdrawn/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["line art", "line-art", "lineart", "hand drawn", "hand-drawn", "handdrawn", "doodle", "doodle ui", "illustrated ui", "illustration ui", "sketch style", "notion style", "notion-like"]
+    },
+    {
+      "name": "ui-08-neobrutalism",
+      "path": "skills/ui-08-neobrutalism/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["neobrutalism", "neobrutalist", "neo-brutalism", "neo brutalism", "neo-brutalist", "neubrutalism", "hard shadow", "hard shadows", "offset shadow", "offset shadows", "thick borders", "gumroad style", "neobrutalism ui"]
+    },
+    {
+      "name": "ui-09-card-masonry",
+      "path": "skills/ui-09-card-masonry/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["masonry", "masonry grid", "masonry layout", "card masonry", "card grid", "card-based", "card based", "pinterest style", "pinterest-like", "image feed", "inspiration board"]
+    },
+    {
+      "name": "ui-10-bento-grid",
+      "path": "skills/ui-10-bento-grid/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["bento", "bento grid", "bento-box", "bento box", "bento layout", "bento ui", "bento cards", "asymmetric grid", "feature grid", "linear style", "apple bento"]
+    },
+    {
+      "name": "ui-11-material-elevated",
+      "path": "skills/ui-11-material-elevated/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["material design", "material ui", "material 3", "material you", "material-style", "elevated cards", "elevated 2d", "elevation scale", "google design", "m3 design"]
+    },
+    {
+      "name": "ui-12-layered-dark",
+      "path": "skills/ui-12-layered-dark/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["layered dark", "dark mode", "dark ui", "dark theme", "dark website", "dark dashboard", "dark landing", "dark saas", "dark console", "vercel style"]
+    },
+    {
+      "name": "ui-13-aurora-mesh-gradient",
+      "path": "skills/ui-13-aurora-mesh-gradient/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["aurora", "aurora gradient", "aurora background", "aurora ui", "mesh gradient", "mesh-gradient", "gradient mesh", "gradient background", "mesh background", "mesh ui", "soft gradient", "glow gradient", "stripe style"]
+    },
+    {
+      "name": "ui-14-glassmorphism",
+      "path": "skills/ui-14-glassmorphism/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["glassmorphism", "glassmorphic", "glassmorphism ui", "glassmorphism website", "glass morphism", "glass ui", "glass-ui", "glass card", "glass cards", "glass panel", "glass effect", "frosted glass", "frosted glass ui", "backdrop blur", "translucent ui", "liquid glass", "apple glass"]
+    },
+    {
+      "name": "ui-15-neumorphism",
+      "path": "skills/ui-15-neumorphism/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["neumorphism", "neumorphic", "neomorphic", "neumorphism ui", "soft ui", "soft-ui", "soft ui design", "extruded ui", "soft shadows ui", "neumorphism.io"]
+    },
+    {
+      "name": "ui-16-retro-y2k",
+      "path": "skills/ui-16-retro-y2k/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["retro y2k", "y2k", "y2k aesthetic", "y2k ui", "glossy chrome", "chrome text", "pixel type", "90s web", "90s website", "2000s website", "poolsuite style", "retro ui", "retro website", "glossy ui", "retro"]
+    },
+    {
+      "name": "ui-17-claymorphism",
+      "path": "skills/ui-17-claymorphism/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["claymorphism", "claymorphic", "claymorphism ui", "clay ui", "clay 3d", "clay style", "inflated 3d", "soft 3d", "pastel 3d", "pitch style"]
+    },
+    {
+      "name": "ui-18-skeuomorphism",
+      "path": "skills/ui-18-skeuomorphism/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["skeuomorphism", "skeuomorphic", "skeuomorphism ui", "skeuomorphic ui", "realistic textures", "leather texture", "hardware ui", "teenage engineering style", "tactile ui", "physical material ui"]
+    },
+    {
+      "name": "ui-19-isometric",
+      "path": "skills/ui-19-isometric/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["isometric", "isometric ui", "isometric website", "isometric illustration", "isometric design", "isometric landing", "2.5d", "faux 3d", "iso grid"]
+    },
+    {
+      "name": "ui-20-parallax",
+      "path": "skills/ui-20-parallax/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["parallax", "parallax scrolling", "parallax website", "parallax scroll", "parallax ui", "scroll parallax", "layered scroll", "depth scroll", "firewatch style"]
+    },
+    {
+      "name": "ui-21-scrollytelling-kinetic",
+      "path": "skills/ui-21-scrollytelling-kinetic/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["scrollytelling", "scroll storytelling", "scrolly", "kinetic typography", "kinetic text", "kinetic type", "scroll narrative", "scroll-driven story", "scroll driven story", "pudding style", "data story"]
+    },
+    {
+      "name": "ui-22-embedded-3d",
+      "path": "skills/ui-22-embedded-3d/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["embedded 3d", "3d model", "3d models", "3d hero", "3d product", "three.js", "threejs", "three js", "spline", "spline.design", "glb", "gltf", "product configurator", "model viewer"]
+    },
+    {
+      "name": "ui-23-webgl-shader",
+      "path": "skills/ui-23-webgl-shader/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["webgl", "webgl shader", "shader", "shaders", "fragment shader", "glsl", "raymarch", "raymarching", "displacement shader", "fluid shader", "grain shader", "lusion style", "creative webgl", "shader website", "shader background"]
+    },
+    {
+      "name": "ui-24-spatial-webxr",
+      "path": "skills/ui-24-spatial-webxr/SKILL.md",
+      "layer": "ui-type",
+      "keywords": ["webxr", "web xr", "spatial web", "spatial ui", "3d interactive", "full 3d", "navigable scene", "vr website", "vr experience", "ar experience", "bruno simon style", "immersive 3d website"]
+    },
+    {
+      "name": "design-system-tokens",
+      "path": "skills/design-system-tokens/SKILL.md",
+      "layer": "craft",
+      "keywords": ["design tokens", "design token", "token system", "token layer", "semantic tokens", "css variables", "css custom properties", "color tokens", "spacing scale", "theme tokens", "design system", "dark mode tokens"]
+    },
+    {
+      "name": "accessibility-wcag",
+      "path": "skills/accessibility-wcag/SKILL.md",
+      "layer": "craft",
+      "keywords": ["accessibility", "a11y", "wcag", "wcag 2.2", "screen reader", "screen readers", "keyboard navigation", "keyboard accessible", "focus visible", "focus-visible", "aria", "alt text", "contrast ratio", "color contrast", "accessible design"]
+    },
+    {
+      "name": "web-performance",
+      "path": "skills/web-performance/SKILL.md",
+      "layer": "craft",
+      "keywords": ["web performance", "performance", "core web vitals", "web vitals", "lcp", "cls", "inp", "lighthouse", "page speed", "pagespeed", "site speed", "loading speed", "slow page", "slow website", "bundle size", "render blocking", "font loading"]
+    },
+    {
+      "name": "responsive-layout",
+      "path": "skills/responsive-layout/SKILL.md",
+      "layer": "craft",
+      "keywords": ["responsive", "responsive design", "responsive layout", "mobile layout", "mobile friendly", "mobile responsive", "fits on mobile", "breakpoints", "container queries", "container query", "clamp()", "fluid typography", "adaptive layout", "media queries"]
+    },
+    {
+      "name": "frontend-architecture",
+      "path": "skills/frontend-architecture/SKILL.md",
+      "layer": "craft",
+      "keywords": ["frontend architecture", "front-end architecture", "project structure", "folder structure", "file structure", "app structure", "state management", "component architecture", "code splitting", "data fetching", "frontend structure"]
+    },
+    {
+      "name": "backend-architecture",
+      "path": "skills/backend-architecture/SKILL.md",
+      "layer": "craft",
+      "keywords": ["backend", "back-end", "backend architecture", "api design", "rest api", "endpoint", "endpoints", "database schema", "migrations", "pagination", "authorization", "request validation", "server architecture", "api auth", "backend api"]
+    },
+    {
+      "name": "anti-slop-review",
+      "path": "skills/anti-slop-review/SKILL.md",
+      "layer": "craft",
+      "keywords": ["anti-slop", "anti slop", "slop", "design review", "ui audit", "design audit", "quality audit", "generic ai design", "ai slop", "review the page", "audit the page", "audit page", "critique the design"]
+    },
+    {
+      "name": "sixty-fps-web-motion",
+      "path": "skills/sixty-fps-web-motion/SKILL.md",
+      "layer": "craft",
+      "keywords": ["60fps", "60 fps", "60-fps", "60fps website", "build in 60fps", "jank", "janky", "janky scroll", "layout thrashing", "dropped frames", "frame drops", "frame drop", "animation performance", "scroll performance", "smooth animation", "smooth animations", "buttery smooth animation", "gpu compositing"]
+    }
+  ]
+}

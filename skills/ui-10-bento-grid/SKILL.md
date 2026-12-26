@@ -1,6 +1,6 @@
 ---
 name: ui-10-bento-grid
-description: Build bento grid UI where a fixed asymmetric panel composition presents several ideas as one object. Use for product feature sections, dashboards, app landing pages, and any page where the reference standard is linear.app and a uniform card row would waste the space.
+description: Build bento grid UI where a fixed asymmetric panel composition presents several ideas as one object. Use for product feature sections, dashboards, app landing pages, and any page where the reference standard is linear.app and a uniform card row would waste the space. MANDATORY KEYWORD TRIGGER - activate this skill immediately whenever the user prompt contains any of these keywords (case-insensitive) - bento, bento grid, bento-box, bento box, bento layout, bento ui, bento cards, asymmetric grid, feature grid, linear style, apple bento
 metadata:
   origin: ningx
   ui-type: 10

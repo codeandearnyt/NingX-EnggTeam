@@ -1,5 +1,5 @@
 {
-  "description": "NingX-EnggTeam enforcement hooks. PreToolUse on Edit/Write/MultiEdit runs ui-guard.py, which blocks writes that violate the ten non-negotiables.",
+  "description": "NingX-EnggTeam enforcement hooks. PreToolUse on Edit/Write/MultiEdit runs ui-guard.py, which blocks writes that violate the ten non-negotiables. SessionStart prints the roster, the 24-type index and the keyword map. UserPromptSubmit runs keyword-trigger.py, which injects the matching SKILL.md paths for keywords found in the prompt.",
   "hooks": {
     "PreToolUse": [
       {
@@ -22,7 +22,19 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/session-brief.py\" || python \"${CLAUDE_PLUGIN_ROOT}/hooks/session-brief.py\"",
             "timeout": 10,
-            "description": "Print the team roster and the 24-type index at session start"
+            "description": "Print the team roster, the 24-type index and the keyword triggers at session start"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/keyword-trigger.py\" || python \"${CLAUDE_PLUGIN_ROOT}/hooks/keyword-trigger.py\"",
+            "timeout": 10,
+            "description": "Inject the matching SKILL.md paths when the user prompt contains a skill keyword"
           }
         ]
       }

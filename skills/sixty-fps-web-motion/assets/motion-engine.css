@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Sixty FPS Web Motion - Drop-In GPU-Composited CSS Motion System
+   100% transform + opacity transitions | Zero blur/clip-path on scroll
+   ========================================================================== */
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-dur: 0.72s;
+  --motion-exit: 0.42s;
+}
+
+/* Containment utilities */
+.contain-strict { contain: strict; }
+.contain-section { contain: layout style; }
+.contain-card { contain: layout style paint; isolation: isolate; }
+
+/* GPU-composited scroll progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Static radial-gradient aurora backdrop (zero live filter: blur) */
+.aurora-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+}
+.aurora-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-quart);
+  will-change: opacity;
+}
+.aurora-layer.is-active {
+  opacity: 1;
+}
+
+/* Bidirectional appear / disappear primitives */
+[data-motion] {
+  opacity: 0;
+  transition:
+    transform var(--motion-dur) var(--ease-expo),
+    opacity var(--motion-dur) var(--ease-quart);
+  transition-delay: calc(var(--stagger, 0) * 65ms);
+  will-change: transform, opacity;
+}
+
+/* Below viewport (waiting to enter from bottom) */
+[data-motion="fade-up"][data-motion-state="below"],
+[data-motion="fade-up"]:not([data-motion-state]) {
+  transform: translate3d(0, 32px, 0);
+}
+[data-motion="scale"][data-motion-state="below"],
+[data-motion="scale"]:not([data-motion-state]) {
+  transform: translate3d(0, 22px, 0) scale(0.95);
+}
+[data-motion="slide-left"][data-motion-state="below"],
+[data-motion="slide-left"]:not([data-motion-state]) {
+  transform: translate3d(-36px, 0, 0);
+}
+[data-motion="slide-right"][data-motion-state="below"],
+[data-motion="slide-right"]:not([data-motion-state]) {
+  transform: translate3d(36px, 0, 0);
+}
+
+/* Active in viewport */
+[data-motion][data-motion-state="in"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Scrolled past top (exiting upward) */
+[data-motion][data-motion-state="above"] {
+  opacity: 0;
+  transition-duration: var(--motion-exit);
+  transition-delay: 0ms;
+}
+[data-motion="fade-up"][data-motion-state="above"] {
+  transform: translate3d(0, -24px, 0);
+}
+[data-motion="scale"][data-motion-state="above"] {
+  transform: translate3d(0, -18px, 0) scale(0.97);
+}
+[data-motion="slide-left"][data-motion-state="above"] {
+  transform: translate3d(-24px, -10px, 0);
+}
+[data-motion="slide-right"][data-motion-state="above"] {
+  transform: translate3d(24px, -10px, 0);
+}
+
+/* Kinetic masked word reveals */
+[data-split-words] {
+  opacity: 1;
+  transform: none;
+}
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 112%, 0) rotateX(-18deg);
+  transition:
+    transform 0.72s var(--ease-expo),
+    opacity 0.55s ease;
+  transition-delay: calc(var(--wi, 0) * 42ms);
+  will-change: transform, opacity;
+}
+[data-split-words][data-motion-state="in"] .word > span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+}
+[data-split-words][data-motion-state="above"] .word > span {
+  opacity: 0;
+  transform: translate3d(0, -108%, 0);
+  transition-duration: 0.36s;
+  transition-delay: 0ms;
+}
+
+/* 60 FPS glass card surface (no scrolling backdrop-filter) */
+.glass-surface-60fps {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.32);
+  contain: layout style paint;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  [data-motion],
+  .word > span,
+  .aurora-layer {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
